@@ -3,6 +3,7 @@ package com.nebo.ourstory
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.lifecycle.ViewModelProvider
 import com.nebo.ourstory.App.AppStore
 import org.junit.Assert.assertNull
@@ -20,9 +21,10 @@ class MainActivityTest {
         compose.waitUntil(15_000) {
             compose.onAllNodesWithTag("launch").fetchSemanticsNodes().isEmpty()
         }
-        val title = if (store.user.name.isBlank() || store.user.color.isBlank()) {
-            R.string.onboarding_logo
-        } else R.string.app_name
-        compose.onNodeWithText(compose.activity.getString(title)).assertExists()
+        if (store.user.name.isBlank() || store.user.color.isBlank()) {
+            compose.onNodeWithText(compose.activity.getString(R.string.onboarding_logo)).assertExists()
+        } else {
+            compose.onNodeWithTag("weekCalendar").assertExists()
+        }
     }
 }

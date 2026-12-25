@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.Surface
-import androidx.compose.runtime.SideEffect
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -21,6 +20,7 @@ import com.nebo.ourstory.Services.OurStoryTheme
 import com.nebo.ourstory.Services.ProvideLanguage
 import com.nebo.ourstory.Services.ThemeManager
 import com.nebo.ourstory.UI.ScreenBuilder
+import com.nebo.ourstory.UI.ScreenType
 
 class MainActivity : ComponentActivity() {
     private val preferences by lazy { getSharedPreferences("OurStory", MODE_PRIVATE) }
@@ -45,16 +45,15 @@ class MainActivity : ComponentActivity() {
         setContent {
             val theme = themeManager.currentTheme
             val dark = theme.isDark(isSystemInDarkTheme())
-            SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !dark
-                    isAppearanceLightNavigationBars = !dark
-                }
-            }
             ProvideLanguage(localeManager.currentLanguage) {
                 OurStoryTheme(theme) {
                     Surface {
-                        ScreenBuilder(appStore)
+                        ScreenBuilder(appStore, themeManager, localeManager) { screen ->
+                            WindowCompat.getInsetsController(window, window.decorView).apply {
+                                isAppearanceLightStatusBars = screen == ScreenType.Home || !dark
+                                isAppearanceLightNavigationBars = !dark
+                            }
+                        }
                     }
                 }
             }

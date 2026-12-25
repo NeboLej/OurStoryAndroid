@@ -29,7 +29,8 @@ class OnboardingTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val key = "start-${UUID.randomUUID()}"
     private val database = DatabaseManager.open(context, key)
-    private val defaults = UserDefaultsManager(context.getSharedPreferences(key, Context.MODE_PRIVATE))
+    private val prefs = context.getSharedPreferences(key, Context.MODE_PRIVATE)
+    private val defaults = UserDefaultsManager(prefs)
     private fun appStore() = AppStore(RepositoryFactory(database), defaults) {
         L10n(AppLanguage.Russian.localizedContext(context).resources)
     }
@@ -55,7 +56,7 @@ class OnboardingTest {
         val store = appStore()
         compose.setContent {
             ProvideLanguage(AppLanguage.Russian) {
-                OurStoryTheme(AppTheme.Dark) { ScreenBuilder(store) }
+                OurStoryTheme(AppTheme.Dark) { ScreenBuilder(store, ThemeManager(prefs), LocaleManager(prefs)) }
             }
         }
         compose.waitUntil(15_000) {
@@ -76,7 +77,7 @@ class OnboardingTest {
         compose.onNodeWithContentDescription("Другой цвет").assertIsSelected()
         save.assertIsEnabled().performScrollTo().performClick()
         compose.waitUntil(10_000) { store.appCoordinator.fullScreenCover == null }
-        compose.onNodeWithText("OurStory").assertExists()
+        compose.onNodeWithTag("day-${store.selectedDate}").assertIsSelected()
         val user = defaults.getCurrentUser()
         assertEquals("Лена", user.name)
         assertEquals(6, user.color.length)

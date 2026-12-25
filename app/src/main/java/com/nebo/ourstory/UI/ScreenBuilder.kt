@@ -2,13 +2,13 @@ package com.nebo.ourstory.UI
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -22,7 +22,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nebo.ourstory.App.AppAction
 import com.nebo.ourstory.App.AppStoreProtocol
 import com.nebo.ourstory.R
-import com.nebo.ourstory.Resources.Font.Font
+import com.nebo.ourstory.Services.ThemeManager
+import com.nebo.ourstory.Services.LocaleManager
+import com.nebo.ourstory.UI.HomeScreen.HomeScreen
+import com.nebo.ourstory.UI.HomeScreen.HomeScreenStore
 import com.nebo.ourstory.Services.LocalL10n
 import com.nebo.ourstory.UI.LaunchScreen.LaunchScreen
 import com.nebo.ourstory.UI.OnboardingScreen.OnboardingScreen
@@ -36,7 +39,12 @@ sealed interface ScreenType {
 }
 
 @Composable
-fun ScreenBuilder(appStore: AppStoreProtocol) {
+fun ScreenBuilder(
+    appStore: AppStoreProtocol,
+    themes: ThemeManager,
+    locales: LocaleManager,
+    onScreenChanged: (ScreenType) -> Unit = {}
+) {
     var launchCompleted by rememberSaveable { mutableStateOf(false) }
     val coordinator = appStore.appCoordinator
     val screen = when {
@@ -45,6 +53,7 @@ fun ScreenBuilder(appStore: AppStoreProtocol) {
         appStore.storageError != null -> ScreenType.LoadError
         else -> ScreenType.Launch
     }
+    SideEffect { onScreenChanged(screen) }
     Crossfade(screen, label = "Startup") { destination ->
         when (destination) {
             ScreenType.Launch -> LaunchScreen { launchCompleted = true }
@@ -61,9 +70,7 @@ fun ScreenBuilder(appStore: AppStoreProtocol) {
                     Text(LocalL10n.current.cloudSyncRetry)
                 }
             }
-            ScreenType.Home -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.app_name), style = Font.mySemiBold(32))
-            }
+            ScreenType.Home -> HomeScreen(viewModel { HomeScreenStore(appStore) }, themes, locales)
         }
     }
 }
