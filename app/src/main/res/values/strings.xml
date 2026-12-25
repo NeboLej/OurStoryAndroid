@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OurStory</string>
+    <string name="onboarding_logo" translatable="false">OUR\nSTORY</string>
+    <string name="icloud" translatable="false">iCloud</string>
+    <string name="memories">"Моменты"</string>
+    <string name="memories_month_ago">"Месяц назад"</string>
+    <string name="memories_past_silent">"Прошлое сегодня молчит"</string>
+    <string name="memories_empty_question">"Как насчёт прожить этот день так, чтобы было что вспомнить?"</string>
+    <string name="memories_skip">"Пропустить"</string>
+    <string name="memories_game">"Игра на память"</string>
+    <string name="memories_today_heading">"Сегодня есть что вспомнить"</string>
+    <string name="memories_recorded">"Хорошо, что мы это записали"</string>
+    <string name="memories_author">"Автор:"</string>
+    <string name="memories_friends">"Друзья:"</string>
+    <string name="memories_recall_day">"Вспомнить этот день"</string>
+    <string name="memories_next">"Далее"</string>
+    <string name="memories_open_story">"Открыть историю"</string>
+    <string name="memories_emoji_question">"Поймешь, что за история тут зашифрована?"</string>
+    <string name="memories_fragment_question">"Помнишь, что тогда случилось?"</string>
+    <string name="memories_week_ago">"Неделю назад"</string>
+    <string name="memories_two_months_ago">"2 месяца назад"</string>
+    <string name="memories_three_months_ago">"3 месяца назад"</string>
+    <string name="memories_six_months_ago">"Полгода назад"</string>
+    <plurals name="memories_years_ago">
+        <item quantity="one">"%1$d год назад"</item>
+        <item quantity="few">"%1$d года назад"</item>
+        <item quantity="other">"%1$d лет назад"</item>
+    </plurals>
+    <string name="save">"СОХРАНИТЬ"</string>
+    <string name="cancel">"ОТМЕНА"</string>
+    <string name="edit">"ИЗМЕНИТЬ"</string>
+    <string name="close">"ЗАКРЫТЬ"</string>
+    <string name="continue_action">"ПРОДОЛЖИТЬ"</string>
+    <string name="name_label">"ИМЯ"</string>
+    <string name="username_label">"ИМЯ ПОЛЬЗОВАТЕЛЯ"</string>
+    <string name="enter_name_placeholder">"Введите ваше имя..."</string>
+    <string name="enter_name_short_placeholder">"Введите имя..."</string>
+    <string name="color_label">"ЦВЕТОВАЯ МЕТКА"</string>
+    <string name="other_color">"Другой цвет"</string>
+    <string name="settings">"Настройки"</string>
+    <string name="language_label">"Язык"</string>
+    <string name="notifications">"Уведомления"</string>
+    <string name="help">"Помощь"</string>
+    <string name="logs">"Логи"</string>
+    <string name="theme">"Тема"</string>
+    <string name="edit_profile_title">"РЕДАКТИРОВАТЬ\nПРОФИЛЬ"</string>
+    <string name="theme_dark">"Тёмная"</string>
+    <string name="theme_light">"Светлая"</string>
+    <string name="theme_system">"Системная"</string>
+    <string name="friends">"Друзья"</string>
+    <string name="calendar">"Календарь"</string>
+    <string name="search">"Поиск"</string>
+    <string name="new_story">"НОВАЯ ИСТОРИЯ"</string>
+    <string name="edit_story">"ИСПРАВИТЬ ИСТОРИЮ"</string>
+    <string name="story_title_placeholder">"Название истории"</string>
+    <string name="text_label">"ТЕКСТ"</string>
+    <string name="char_count">"%1$d знаков"</string>
+    <string name="story_placeholder">"Начните писать свою историю..."</string>
+    <string name="draft_restored_clear">"Восстановлен черновик. Очистить?"</string>
+    <string name="tag_friend">"Отметить %1$s?"</string>
+    <string name="stories">"Истории"</string>
+    <string name="edit_action">"Редактировать"</string>
+    <string name="tag_friend_action">"Отметить друга"</string>
+    <string name="delete_action">"Удалить"</string>
+    <string name="search_stories">"Поиск историй"</string>
+    <string name="friends_title">"ДРУЗЬЯ"</string>
+    <string name="friends_count">"%1$d из %2$d"</string>
+    <string name="no_friends_yet">"Вы пока не добавили друзей"</string>
+    <string name="new_friend">"НОВЫЙ ДРУГ"</string>
+    <string name="add_friend">"ДОБАВИТЬ ДРУГА"</string>
+    <string name="add_friend_short">"Добавь друга"</string>
+    <string name="add_friend_hint1">"Упоминай его в своих историях, даже если он ещё не установил приложение"</string>
+    <string name="add_friend_hint2">"Вы сможете обменяться воспоминаниями позже, когда будете рядом"</string>
+    <string name="delete_friend_alert_title">"Вы хотите удалить друга и все полученные от него истории?"</string>
+    <string name="delete_friend_and_stories">"Удалить друга и все истории"</string>
+    <string name="delete_friend_only">"Удалить друга"</string>
+    <string name="searching_friend">"ищу %1$s..."</string>
+    <string name="friend_nearby">"%1$s рядом"</string>
+    <string name="wants_to_exchange">"и хочет обменяться историями"</string>
+    <string name="not_found">"не удалось найти"</string>
+    <string name="find_friend">"НАЙТИ %1$s"</string>
+    <string name="shared_stories">"Общих историй"</string>
+    <string name="untold_stories">"Историй не рассказано"</string>
+    <string name="last_sync">"Последняя синхронизация"</string>
+    <string name="tell_stories">"РАССКАЗАТЬ ИСТОРИИ"</string>
+    <string name="friend_is_waiting">"%1$s ждёт"</string>
+    <string name="start_exchange">"начать обмен историями"</string>
+    <string name="delete_friend">"УДАЛИТЬ ДРУГА"</string>
+    <string name="suggestion">"ПРЕДЛОЖЕНИЕ"</string>
+    <string name="friend_profile_diff_hint">"Ваш друг указал другое имя и цвет для своего профиля"</string>
+    <string name="apply">"ПРИМЕНИТЬ"</string>
+    <string name="binding">"ПРИВЯЗКА"</string>
+    <string name="friend_linked_to">"%1$s привязан к аккаунту %2$s"</string>
+    <string name="unlink">"ОТВЯЗАТЬ"</string>
+    <string name="our_stories_with">"Наши с %1$s истории"</string>
+    <string name="my_untold_stories">"Мои нерасказанные истории"</string>
+    <string name="create_friend_profile">"СОЗДАТЬ ПРОФИЛЬ ДРУГА"</string>
+    <string name="friend_not_nearby">"Друг сейчас не рядом"</string>
+    <string name="get_friend_profile">"ПОЛУЧИТЬ ПРОФИЛЬ ДРУГА"</string>
+    <string name="friend_nearby_start_sync">"Друг рядом — начать синхронизацию"</string>
+    <plurals name="days_count">
+        <item quantity="one">"%1$d день"</item>
+        <item quantity="few">"%1$d дня"</item>
+        <item quantity="other">"%1$d дней"</item>
+    </plurals>
+    <plurals name="stories_count">
+        <item quantity="one">"%1$d история"</item>
+        <item quantity="few">"%1$d истории"</item>
+        <item quantity="other">"%1$d историй"</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">"%1$d запись"</item>
+        <item quantity="few">"%1$d записи"</item>
+        <item quantity="other">"%1$d записей"</item>
+    </plurals>
+    <string name="sync_searching">"Ищу других пользователей рядом..."</string>
+    <string name="sync_connecting">"Соединяю пользователей..."</string>
+    <string name="sync_exchanging_info">"Обмениваю информацию..."</string>
+    <string name="sync_friend_nearby">"Друг рядом и готов слушать"</string>
+    <string name="sync_waiting_approval">"Получение разрешения на обмен историями..."</string>
+    <string name="sync_telling_stories">"Рассказываю истории..."</string>
+    <string name="sync_completed">"Обмен историями завершен!"</string>
+    <string name="cloud_sync_failed">"Не удалось синхронизировать с iCloud"</string>
+    <string name="cloud_sync_retry">"Повторить"</string>
+    <string name="cloud_sync_later">"Позже"</string>
+    <string name="cloud_sync_storage_full">"В iCloud закончилось место. Освободите место или увеличьте объём хранилища в настройках iCloud, затем попробуйте снова."</string>
+    <string name="cloud_sync_message">"Проверьте подключение к интернету и настройки iCloud, затем попробуйте снова."</string>
+    <string name="sync_error">"Ошибка обмена: %1$s"</string>
+    <string name="sync_error_not_connected">"Нет подключения к пользователю."</string>
+    <string name="sync_error_user_rejected">"Пользователь отклонил обмен."</string>
+    <string name="sync_error_cancelled">"Обмен отменен."</string>
+    <string name="sync_error_disconnected">"Соединение с пользователем потеряно."</string>
+    <string name="sync_searching_name">"ищу %1$s..."</string>
+    <string name="sync_telling">"рассказываю истории"</string>
+    <string name="sync_stories_met">"истории встретились"</string>
+    <string name="sync_great_sharing">"здорово, что поделились"</string>
+    <string name="sync_failed">"не получилось"</string>
+    <string name="sync_waiting_confirmation">"ожидаю подтверждения"</string>
+    <string name="sync_exchange_with">"обменяться историями с %1$s?"</string>
+    <string name="sync_cancel">"ОТМЕНИТЬ"</string>
+    <string name="sync_exchange">"ОБМЕНЯТЬСЯ"</string>
+    <string name="sync_received_stories">"получено историй: %1$d"</string>
+    <string name="sync_view_stories">"ПОСМОТРЕТЬ ИСТОРИИ"</string>
+    <string name="stories_from">"Истории от %1$s"</string>
+    <string name="welcome_title">"Ура! Теперь ты с нами! 🎉"</string>
+    <string name="welcome_text">"%1$s, это твоё пространство для историй. Сохраняй яркие моменты, отмечай друзей и делись воспоминаниями при встрече.\n\nЗнакомо чувство, когда листаешь галерею на телефоне и вдруг натыкаешься на фото, которое возвращает тебя в давно забытый момент? Воспоминания, которые, казалось бы, затерялись где-то в глубинах памяти, снова оживают!\n\nЭто приложение создано именно для этого. Cохраняй больше счастливых моментов, собирай их в истории и возвращайся к ним вместе с друзьями."</string>
+    <string-array name="current_day_texts">
+        <item>"Как прошёл твой день?"</item>
+        <item>"Ну что, как оно было?"</item>
+        <item>"У этого дня есть своя история"</item>
+        <item>"Что хочется запомнить сегодня?"</item>
+        <item>"Давай сохраним этот день"</item>
+        <item>"Пара слов это уже история"</item>
+        <item>"Уже вижу как ты вспомнишь об этой истории через пару лет"</item>
+        <item>"Запиши, пока свежо в памяти"</item>
+    </string-array>
+    <string-array name="old_day_texts">
+        <item>"Помнишь этот день?"</item>
+        <item>"Кажется, здесь есть что вспомнить"</item>
+        <item>"Что осталось в памяти?"</item>
+        <item>"У этого дня ещё есть шанс попасть в историю"</item>
+        <item>"О, а что было в этот день?"</item>
+        <item>"Время вспомнить кое-что хорошее"</item>
+        <item>"Никогда не поздно записать что-то важное"</item>
+        <item>"Что-то интересное наверняка было"</item>
+        <item>"Попробуй вернуться в тот день"</item>
+    </string-array>
+    <string-array name="future_day_texts">
+        <item>"Есть планы на этот день?"</item>
+        <item>"Каким будет этот день?"</item>
+        <item>"Запланируешь что-нибудь хорошее?"</item>
+        <item>"История ещё впереди ✨"</item>
+        <item>"Пусть у будущего будет маленькая подсказка."</item>
+    </string-array>
+    <string name="help_exchange_title">"Обмен историями"</string>
+    <string name="help_add_friend_title">"Добавление друга"</string>
+    <string name="help_exchange_block1">"**Встретьтесь с другом**\nЧтобы рассказать истории нужно *физически* быть рядом с вашим другом.\n\nНе переживайте, что не смогли передать историю сразу как только написали ее. Истории любят когда их вспоминают немного позже"</string>
+    <string name="help_exchange_note1">"Не обязательно приближать телефоны друг к другу вплутную, достаточно быть в радиусе 10-15 метров"</string>
+    <string name="help_exchange_warning1">"Если приблизить телефоны в упор - сработает *Apple AirDrop* и вы обменяетесь своими контактами, это не то, что там нужно"</string>
+    <string name="help_exchange_block2">"Нажмите кнопки передачи данных **одновременно**"</string>
+    <string name="help_exchange_note2">"Не обязательно нажимать прямо в одну секунду, достаточно это сделать с разницей до 8-10 секунд"</string>
+    <string name="help_exchange_block3">"**Дождитесь обмена историями**"</string>
+    <string name="help_exchange_note3">"Если связь оборвалась попробуйте вернуться на экран друга и обменяться историями заново"</string>
+    <string name="help_add_block1">"Чтобы упомянать друга в историх нужно добавить его в список вашех друзей"</string>
+    <string name="help_add_note1">"Не переживайте, чтобы начать записывать общие истории друг не обязательно должен быть рядом. И даже не обязательно должен скачивать приложение"</string>
+    <string name="help_add_block2">"**Если друга сейчас нет рядом** \n\n 1.  Нажмите кнопку «Добавить друга» и пункт «Создать профиль друга»\n 2.  Укажите имя и выберите цвет\n 3.  **Отлично!** С этого момента друга можно упомнянать в ваших историях\n\n 4.  Когда вы встретитесь просто одновременно нажмите на кнопку «Рассказать истории» в созданном профиле\n 5.  Дождитесь окончания обмена данными"</string>
+    <string name="help_add_note2">"После этого профиль друга, который создали вы, будет связан с профилем, созданным вашим другом"</string>
+    <string name="help_add_block3">"**Если друг сейчас рядом** \n\n 1.  Нажмите кнопку «Добавить друга» и пункт «Получить профиль друга»\n 2.  Ваш друг должен нажать тоже «Получить профиль друга» или «Рассказать истории», если он уже создавал ваш профиль ранее \n 3.  Дождитесь синхронизации\n 4.  **Отлично!** С этого момента друга можно упомнянать в ваших историях\n"</string>
+    <string name="help_add_warning">"Если во время поиска друга не удалось найти, вы можете вернуться и нажать на кнопку «Получить профиль друга» еще раз"</string>
+    <string name="notifications_enabled">"Уведомления"</string>
+    <string name="daily_reminder_enabled">"Напоминать мне записывать истории"</string>
+    <string name="reminder_time">"Время напоминания"</string>
+    <string name="memory_reminder_enabled">"Сообщать об интересных воспоминаниях"</string>
+    <string name="memory_reminder_frequency">"Не чаще одного раза в неделю"</string>
+    <string name="memory_notification_title">"Время вспомнить ✨"</string>
+    <string name="memory_notification_body">"Для тебя есть интересные воспоминания"</string>
+    <string-array name="notification_reminder_titles">
+        <item>"Как прошёл твой день? ✨"</item>
+        <item>"Не забудь сохранить этот день"</item>
+        <item>"Твои истории ждут тебя"</item>
+        <item>"Как на счет напистаь пару строк?"</item>
+        <item>"Пссссс не хочешь немного историй?"</item>
+        <item>"Ура! Пришло время истории!"</item>
+        <item>""</item>
+    </string-array>
+    <string-array name="notification_reminder_bodies">
+        <item>"Даже пара слов могут стать воспоминанием, которое ты будешь ценить потом"</item>
+        <item>"Лучшие истории пишутся, пока чувства ещё свежи"</item>
+        <item>"Удели минутку, чтобы сохранить что-то важное"</item>
+        <item>"Библия тоже не за один день писалась"</item>
+        <item>"Уверен сегодня есть о чем написать"</item>
+        <item>"Представь как славно будет через лет 5 вспомнить как оно было"</item>
+        <item>"Пишем письмо себе из будующего"</item>
+    </string-array>
+    <string name="notification_prompt_title">"Напоминать тебе записывать истории?"</string>
+    <string name="notification_prompt_message">"Я могу напоминать тебе ежедневно записывать истории. В настройках можно выбрать удобное время"</string>
+    <string name="enable_notifications">"Включить"</string>
+    <string name="not_now">"Не сейчас"</string>
+    <string name="notification_denied_message">"Уведомления отключены в настройках системы. Включите их, чтобы получать напоминания."</string>
+    <string name="notification_open_settings">"ОТКРЫТЬ НАСТРОЙКИ"</string>
+    <string name="cloud_and_backups">"Облако и бэкапы"</string>
+    <string name="backup_error">"Ошибка"</string>
+    <string name="backup_last_sync">"Последняя успешная синхронизация"</string>
+    <string name="backup_no_sync">"Успешной синхронизации пока не было"</string>
+    <string name="backup_retry_sync">"Повторить синхронизацию"</string>
+    <string name="backup_syncing">"Синхронизация…"</string>
+    <string name="backup_sync_failed">"Ошибка синхронизации"</string>
+    <string name="backup_sync_succeeded">"Успешно"</string>
+    <string name="backup_no_status">"Нет данных"</string>
+    <string name="backups_title">"Резервные копии"</string>
+    <string name="backup_description">"Мы сохраняем резервные копии всех историй и друзей на этом устройстве каждые 2 дня. Если вы хотите большей надежности можете самостоятельно сохранить их в любое удобное для вас место."</string>
+    <string name="backup_create">"Создать бэкап"</string>
+    <string name="backup_import">"Импортировать бэкап"</string>
+    <string name="backup_import_success_title">"Бэкап загружен"</string>
+    <string name="backup_import_success_message">"Загрузка бэкапа прошла успешно. Теперь вы можете развернуть установленный бэкап."</string>
+    <string name="backup_empty">"Пока нет резервных копий"</string>
+    <string name="backup_stories">"Количество историй"</string>
+    <string name="backup_friends">"Количество друзей"</string>
+    <string name="backup_download">"Скачать"</string>
+    <string name="backup_restore">"Развернуть"</string>
+    <string name="restore_conflicts">"Найдены совпадающие записи"</string>
+    <string name="restore_replace">"Заменить"</string>
+    <string name="restore_skip">"Пропустить"</string>
+    <string name="restore_conflict_description">"Заменить существующие записи данными из бэкапа или пропустить их? Новые записи будут добавлены."</string>
+    <string name="restore_complete">"Бэкап развёрнут"</string>
+    <string name="restore_invalid">"Файл бэкапа повреждён или недоступен."</string>
+    <string name="restore_sync_busy">"Дождитесь завершения синхронизации и повторите попытку."</string>
+    <string name="days_and_stories">%1$s · %2$s</string>
+</resources>

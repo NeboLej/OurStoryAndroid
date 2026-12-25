@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memories_past_silent">"El pasado guarda silencio hoy"</string>
+    <string name="memories_empty_question">"¿Qué tal si haces de hoy un día para recordar?"</string>
+    <string name="memories_skip">"Omitir"</string>
+    <string name="memories_game">"Juego de memoria"</string>
+    <string name="memories_today_heading">"Hoy hay algo que recordar"</string>
+    <string name="memories_recorded">"Qué bien que lo escribimos"</string>
+    <string name="memories_author">"Autor:"</string>
+    <string name="memories_friends">"Amigos:"</string>
+    <string name="memories_recall_day">"Recordar este día"</string>
+    <string name="memories_next">"Siguiente"</string>
+    <string name="memories_open_story">"Abrir historia"</string>
+    <string name="memories_emoji_question">"¿Adivinas qué historia se esconde aquí?"</string>
+    <string name="memories_fragment_question">"¿Recuerdas qué pasó entonces?"</string>
+    <string name="memories_week_ago">"Hace una semana"</string>
+    <string name="memories_two_months_ago">"Hace 2 meses"</string>
+    <string name="memories_three_months_ago">"Hace 3 meses"</string>
+    <string name="memories_six_months_ago">"Hace seis meses"</string>
+    <plurals name="memories_years_ago">
+        <item quantity="one">"Hace %1$d año"</item>
+        <item quantity="few">"Hace %1$d años"</item>
+        <item quantity="other">"Hace %1$d años"</item>
+    </plurals>
+    <string name="memories">"Recuerdos"</string>
+    <string name="memories_month_ago">"Hace un mes"</string>
+    <string name="save">"GUARDAR"</string>
+    <string name="cancel">"CANCELAR"</string>
+    <string name="edit">"EDITAR"</string>
+    <string name="close">"CERRAR"</string>
+    <string name="continue_action">"CONTINUAR"</string>
+    <string name="name_label">"NOMBRE"</string>
+    <string name="username_label">"NOMBRE DE USUARIO"</string>
+    <string name="enter_name_placeholder">"Escribe tu nombre..."</string>
+    <string name="enter_name_short_placeholder">"Escribe un nombre..."</string>
+    <string name="color_label">"ETIQUETA DE COLOR"</string>
+    <string name="other_color">"Otro color"</string>
+    <string name="settings">"Ajustes"</string>
+    <string name="language_label">"Idioma"</string>
+    <string name="notifications">"Notificaciones"</string>
+    <string name="help">"Ayuda"</string>
+    <string name="logs">"Registros"</string>
+    <string name="theme">"Tema"</string>
+    <string name="edit_profile_title">"EDITAR\nPERFIL"</string>
+    <string name="theme_dark">"Oscuro"</string>
+    <string name="theme_light">"Claro"</string>
+    <string name="theme_system">"Sistema"</string>
+    <string name="friends">"Amigos"</string>
+    <string name="calendar">"Calendario"</string>
+    <string name="search">"Buscar"</string>
+    <string name="new_story">"NUEVA HISTORIA"</string>
+    <string name="edit_story">"EDITAR HISTORIA"</string>
+    <string name="story_title_placeholder">"Título de la historia"</string>
+    <string name="text_label">"TEXTO"</string>
+    <string name="char_count">"%1$d caracteres"</string>
+    <string name="story_placeholder">"Empieza a escribir tu historia..."</string>
+    <string name="draft_restored_clear">"Borrador restaurado. ¿Borrar?"</string>
+    <string name="tag_friend">"¿Etiquetar a %1$s?"</string>
+    <string name="stories">"Historias"</string>
+    <string name="edit_action">"Editar"</string>
+    <string name="tag_friend_action">"Etiquetar amigo"</string>
+    <string name="delete_action">"Eliminar"</string>
+    <string name="search_stories">"Buscar historias"</string>
+    <string name="friends_title">"AMIGOS"</string>
+    <string name="friends_count">"%1$d de %2$d"</string>
+    <string name="no_friends_yet">"Todavía no has añadido ningún amigo"</string>
+    <string name="new_friend">"NUEVO AMIGO"</string>
+    <string name="add_friend">"AÑADIR AMIGO"</string>
+    <string name="add_friend_short">"Añade un amigo"</string>
+    <string name="add_friend_hint1">"Etiquétalos en tus historias, aunque todavía no hayan instalado la app"</string>
+    <string name="add_friend_hint2">"Podréis intercambiar recuerdos más tarde, cuando estéis cerca"</string>
+    <string name="delete_friend_alert_title">"¿Quieres eliminar a este amigo y todas las historias recibidas?"</string>
+    <string name="delete_friend_and_stories">"Eliminar amigo y todas las historias"</string>
+    <string name="delete_friend_only">"Eliminar amigo"</string>
+    <string name="searching_friend">"buscando a %1$s..."</string>
+    <string name="friend_nearby">"%1$s está cerca"</string>
+    <string name="wants_to_exchange">"y quiere intercambiar historias"</string>
+    <string name="not_found">"no encontrado"</string>
+    <string name="find_friend">"BUSCAR A %1$s"</string>
+    <string name="shared_stories">"Historias compartidas"</string>
+    <string name="untold_stories">"Historias sin enviar"</string>
+    <string name="last_sync">"Última sincronización"</string>
+    <string name="tell_stories">"COMPARTIR HISTORIAS"</string>
+    <string name="friend_is_waiting">"%1$s está esperando"</string>
+    <string name="start_exchange">"iniciar intercambio de historias"</string>
+    <string name="delete_friend">"ELIMINAR AMIGO"</string>
+    <string name="suggestion">"SUGERENCIA"</string>
+    <string name="friend_profile_diff_hint">"Tu amigo ha puesto otro nombre y otro color en su perfil"</string>
+    <string name="apply">"APLICAR"</string>
+    <string name="binding">"VINCULADO"</string>
+    <string name="friend_linked_to">"%1$s está vinculado a la cuenta de %2$s"</string>
+    <string name="unlink">"DESVINCULAR"</string>
+    <string name="our_stories_with">"Nuestras historias con %1$s"</string>
+    <string name="my_untold_stories">"Mis historias sin enviar"</string>
+    <string name="create_friend_profile">"CREAR PERFIL DE AMIGO"</string>
+    <string name="friend_not_nearby">"Tu amigo no está cerca"</string>
+    <string name="get_friend_profile">"OBTENER PERFIL DE AMIGO"</string>
+    <string name="friend_nearby_start_sync">"Tu amigo está cerca — inicia la sincronización"</string>
+    <plurals name="days_count">
+        <item quantity="one">"%1$d día"</item>
+        <item quantity="other">"%1$d días"</item>
+    </plurals>
+    <plurals name="stories_count">
+        <item quantity="one">"%1$d historia"</item>
+        <item quantity="other">"%1$d historias"</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">"%1$d entrada"</item>
+        <item quantity="other">"%1$d entradas"</item>
+    </plurals>
+    <string name="sync_searching">"Buscando usuarios cercanos..."</string>
+    <string name="sync_connecting">"Conectando usuarios..."</string>
+    <string name="sync_exchanging_info">"Intercambiando información..."</string>
+    <string name="sync_friend_nearby">"Tu amigo está cerca y listo"</string>
+    <string name="sync_waiting_approval">"Esperando la aprobación del intercambio de historias..."</string>
+    <string name="sync_telling_stories">"Compartiendo historias..."</string>
+    <string name="sync_completed">"¡Intercambio de historias completado!"</string>
+    <string name="cloud_sync_failed">"No se pudo sincronizar con iCloud"</string>
+    <string name="cloud_sync_retry">"Reintentar"</string>
+    <string name="cloud_sync_later">"Más tarde"</string>
+    <string name="cloud_sync_storage_full">"El almacenamiento de iCloud está lleno. Libera espacio o amplía tu plan en los ajustes de iCloud y vuelve a intentarlo."</string>
+    <string name="cloud_sync_message">"Comprueba tu conexión a internet y los ajustes de iCloud, y vuelve a intentarlo."</string>
+    <string name="sync_error">"Error de intercambio: %1$s"</string>
+    <string name="sync_error_not_connected">"No conectado con el usuario."</string>
+    <string name="sync_error_user_rejected">"El usuario rechazó el intercambio."</string>
+    <string name="sync_error_cancelled">"Intercambio cancelado."</string>
+    <string name="sync_error_disconnected">"Se perdió la conexión con el usuario."</string>
+    <string name="sync_searching_name">"buscando a %1$s..."</string>
+    <string name="sync_telling">"compartiendo historias"</string>
+    <string name="sync_stories_met">"las historias se han encontrado"</string>
+    <string name="sync_great_sharing">"qué bien que las hayáis compartido"</string>
+    <string name="sync_failed">"algo salió mal"</string>
+    <string name="sync_waiting_confirmation">"esperando confirmación"</string>
+    <string name="sync_exchange_with">"¿intercambiar historias con %1$s?"</string>
+    <string name="sync_cancel">"CANCELAR"</string>
+    <string name="sync_exchange">"INTERCAMBIAR"</string>
+    <string name="sync_received_stories">"historias recibidas: %1$d"</string>
+    <string name="sync_view_stories">"VER HISTORIAS"</string>
+    <string name="stories_from">"Historias de %1$s"</string>
+    <string name="welcome_title">"¡Bienvenido a bordo! 🎉"</string>
+    <string name="welcome_text">"%1$s, este es tu espacio para las historias. Guarda los momentos especiales, etiqueta a tus amigos y comparte recuerdos cuando os veáis.\n\n¿Conoces esa sensación cuando estás repasando la galería del móvil y de repente te topas con una foto que te devuelve a un momento olvidado hace mucho? ¡Recuerdos que parecían perdidos en lo más profundo de tu mente de repente cobran vida!\n\nEsta app se creó justo para eso. Guarda más momentos felices, reúnelos como historias y revívelos junto a tus amigos."</string>
+    <string-array name="current_day_texts">
+        <item>"¿Qué tal tu día?"</item>
+        <item>"Bueno, ¿cómo ha ido?"</item>
+        <item>"Este día tiene su propia historia"</item>
+        <item>"¿Qué quieres recordar hoy?"</item>
+        <item>"Guardemos este día"</item>
+        <item>"Unas pocas palabras ya son una historia"</item>
+        <item>"Ya te veo recordando esta historia dentro de un par de años"</item>
+        <item>"Escríbelo mientras está fresco"</item>
+    </string-array>
+    <string-array name="old_day_texts">
+        <item>"¿Recuerdas este día?"</item>
+        <item>"Parece que hay algo que recordar"</item>
+        <item>"¿Qué se te quedó en la memoria?"</item>
+        <item>"Este día todavía puede convertirse en una historia"</item>
+        <item>"Vaya, ¿qué pasó este día?"</item>
+        <item>"Es hora de recordar algo bonito"</item>
+        <item>"Nunca es tarde para apuntar algo importante"</item>
+        <item>"Seguro que pasó algo interesante"</item>
+        <item>"Intenta volver a ese día"</item>
+    </string-array>
+    <string-array name="future_day_texts">
+        <item>"¿Algún plan para este día?"</item>
+        <item>"¿Cómo será este día?"</item>
+        <item>"¿Planeas algo bonito?"</item>
+        <item>"La historia está por llegar ✨"</item>
+        <item>"Dale al futuro una pequeña pista."</item>
+    </string-array>
+    <string name="help_exchange_title">"Intercambio de historias"</string>
+    <string name="help_add_friend_title">"Añadir un amigo"</string>
+    <string name="help_exchange_block1">"**Queda con tu amigo**\nPara compartir historias tienes que estar *físicamente* cerca de tu amigo.\n\nNo te preocupes si no pudiste compartir una historia justo después de escribirla. A las historias les encanta que las recuerden un poco más tarde"</string>
+    <string name="help_exchange_note1">"No hace falta juntar los teléfonos, basta con estar a 10-15 metros"</string>
+    <string name="help_exchange_warning1">"Si acercas demasiado los teléfonos, se activará *Apple AirDrop* y os intercambiaréis los contactos, y eso no es lo que queremos"</string>
+    <string name="help_exchange_block2">"Pulsad los botones de transferencia de datos **a la vez**"</string>
+    <string name="help_exchange_note2">"No hace falta pulsarlos en el mismo segundo, una diferencia de 8-10 segundos está bien"</string>
+    <string name="help_exchange_block3">"**Espera a que se intercambien las historias**"</string>
+    <string name="help_exchange_note3">"Si se perdió la conexión, vuelve a la pantalla del amigo e intenta intercambiar las historias de nuevo"</string>
+    <string name="help_add_block1">"Para etiquetar a un amigo en las historias tienes que añadirlo a tu lista de amigos"</string>
+    <string name="help_add_note1">"No te preocupes, para empezar a escribir historias compartidas tu amigo no tiene que estar cerca. Ni siquiera tiene que descargar la app"</string>
+    <string name="help_add_block2">"**Si tu amigo no está cerca** \n\n 1.  Pulsa \"Añadir amigo\" y selecciona \"Crear perfil de amigo\"\n 2.  Escribe un nombre y elige un color\n 3.  **¡Genial!** A partir de ahora puedes etiquetar a este amigo en tus historias\n\n 4.  Cuando os veáis, pulsad a la vez \"Compartir historias\" en el perfil creado\n 5.  Esperad a que se complete el intercambio de datos"</string>
+    <string name="help_add_note2">"Después de esto, el perfil de amigo que creaste quedará vinculado al perfil que creó tu amigo"</string>
+    <string name="help_add_block3">"**Si tu amigo está cerca** \n\n 1.  Pulsa \"Añadir amigo\" y selecciona \"Obtener perfil de amigo\"\n 2.  Tu amigo también debe pulsar \"Obtener perfil de amigo\" o \"Compartir historias\" si ya creó tu perfil\n 3.  Espera a la sincronización\n 4.  **¡Genial!** A partir de ahora puedes etiquetar a este amigo en tus historias\n"</string>
+    <string name="help_add_warning">"Si no se encontró al amigo durante la búsqueda, puedes volver y pulsar \"Obtener perfil de amigo\" otra vez"</string>
+    <string name="notifications_enabled">"Notificaciones"</string>
+    <string name="daily_reminder_enabled">"Recuérdame escribir historias"</string>
+    <string name="reminder_time">"Hora del recordatorio"</string>
+    <string name="memory_reminder_enabled">"Avisarme de recuerdos interesantes"</string>
+    <string name="memory_reminder_frequency">"Como máximo una vez por semana"</string>
+    <string name="memory_notification_title">"Es hora de recordar ✨"</string>
+    <string name="memory_notification_body">"Tienes recuerdos interesantes para revivir"</string>
+    <string-array name="notification_reminder_titles">
+        <item>"¿Cómo estuvo tu día? ✨"</item>
+        <item>"No olvides guardar este día"</item>
+        <item>"Tus historias te están esperando"</item>
+        <item>"¿Qué tal si escribes un par de líneas?"</item>
+        <item>"Pssssss, ¿te apetece escribir algunas historias?"</item>
+        <item>"¡Hurra! ¡Es hora de escribir historias!"</item>
+        <item>""</item>
+    </string-array>
+    <string-array name="notification_reminder_bodies">
+        <item>"Incluso unas pocas palabras pueden convertirse en un recuerdo que atesorarás más adelante"</item>
+        <item>"Las mejores historias se escriben cuando los sentimientos aún están frescos"</item>
+        <item>"Dedica un minuto a guardar algo importante"</item>
+        <item>"La Biblia tampoco se escribió en un solo día"</item>
+        <item>"Seguro que hoy hay algo sobre lo que puedes escribir"</item>
+        <item>"Imagina lo bonito que será recordar cómo fue todo dentro de 5 años"</item>
+        <item>"Escribamos una carta a nuestro yo del futuro"</item>
+    </string-array>
+    <string name="notification_prompt_title">"¿Quieres que te recuerde escribir tus historias?"</string>
+    <string name="notification_prompt_message">"Puedo recordarte cada día que escribas tus historias. Puedes elegir la hora que más te convenga en los ajustes"</string>
+    <string name="enable_notifications">"Activar"</string>
+    <string name="not_now">"Ahora no"</string>
+    <string name="notification_denied_message">"Las notificaciones están desactivadas en los ajustes del sistema. Actívalas para recibir recordatorios."</string>
+    <string name="notification_open_settings">"ABRIR AJUSTES"</string>
+    <string name="cloud_and_backups">"Nube y copias"</string>
+    <string name="backup_error">"Error"</string>
+    <string name="backup_last_sync">"Última sincronización correcta"</string>
+    <string name="backup_no_sync">"Aún no hay sincronizaciones correctas"</string>
+    <string name="backup_retry_sync">"Sincronizar de nuevo"</string>
+    <string name="backup_syncing">"Sincronizando…"</string>
+    <string name="backup_sync_failed">"Error de sincronización"</string>
+    <string name="backup_sync_succeeded">"Correcta"</string>
+    <string name="backup_no_status">"Sin estado"</string>
+    <string name="backups_title">"Copias de seguridad"</string>
+    <string name="backup_description">"Guardamos copias de seguridad de todas tus historias y amigos en este dispositivo cada 2 días. Si quieres mayor seguridad, también puedes guardarlas donde prefieras."</string>
+    <string name="backup_create">"Crear copia"</string>
+    <string name="backup_import">"Importar copia"</string>
+    <string name="backup_import_success_title">"Copia importada"</string>
+    <string name="backup_import_success_message">"La copia se ha importado correctamente. Ahora puedes restaurarla."</string>
+    <string name="backup_empty">"Aún no hay copias"</string>
+    <string name="backup_stories">"Número de historias"</string>
+    <string name="backup_friends">"Número de amigos"</string>
+    <string name="backup_download">"Descargar"</string>
+    <string name="backup_restore">"Restaurar"</string>
+    <string name="restore_conflicts">"Se encontraron registros coincidentes"</string>
+    <string name="restore_replace">"Reemplazar"</string>
+    <string name="restore_skip">"Omitir"</string>
+    <string name="restore_conflict_description">"¿Reemplazar los registros existentes con la copia u omitirlos? Se añadirán los registros nuevos."</string>
+    <string name="restore_complete">"Copia restaurada"</string>
+    <string name="restore_invalid">"El archivo de copia está dañado o no está disponible."</string>
+    <string name="restore_sync_busy">"Espera a que termine la sincronización e inténtalo de nuevo."</string>
+    <string name="days_and_stories">%1$s · %2$s</string>
+</resources>

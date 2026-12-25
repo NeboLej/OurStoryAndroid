@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memories_past_silent">"The past is quiet today"</string>
+    <string name="memories_empty_question">"How about making today a day worth remembering?"</string>
+    <string name="memories_skip">"Skip"</string>
+    <string name="memories_game">"Memory game"</string>
+    <string name="memories_today_heading">"There's something to remember today"</string>
+    <string name="memories_recorded">"It's good that we wrote it down"</string>
+    <string name="memories_author">"Author:"</string>
+    <string name="memories_friends">"Friends:"</string>
+    <string name="memories_recall_day">"Remember this day"</string>
+    <string name="memories_next">"Next"</string>
+    <string name="memories_open_story">"Open story"</string>
+    <string name="memories_emoji_question">"Can you guess the story hidden here?"</string>
+    <string name="memories_fragment_question">"Do you remember what happened then?"</string>
+    <string name="memories_week_ago">"A week ago"</string>
+    <string name="memories_two_months_ago">"2 months ago"</string>
+    <string name="memories_three_months_ago">"3 months ago"</string>
+    <string name="memories_six_months_ago">"Six months ago"</string>
+    <plurals name="memories_years_ago">
+        <item quantity="one">"%1$d year ago"</item>
+        <item quantity="few">"%1$d years ago"</item>
+        <item quantity="other">"%1$d years ago"</item>
+    </plurals>
+    <string name="memories">"Memories"</string>
+    <string name="memories_month_ago">"A month ago"</string>
+    <string name="save">"SAVE"</string>
+    <string name="cancel">"CANCEL"</string>
+    <string name="edit">"EDIT"</string>
+    <string name="close">"CLOSE"</string>
+    <string name="continue_action">"CONTINUE"</string>
+    <string name="name_label">"NAME"</string>
+    <string name="username_label">"USERNAME"</string>
+    <string name="enter_name_placeholder">"Enter your name..."</string>
+    <string name="enter_name_short_placeholder">"Enter name..."</string>
+    <string name="color_label">"COLOR TAG"</string>
+    <string name="other_color">"Other color"</string>
+    <string name="settings">"Settings"</string>
+    <string name="language_label">"Language"</string>
+    <string name="notifications">"Notifications"</string>
+    <string name="help">"Help"</string>
+    <string name="logs">"Logs"</string>
+    <string name="theme">"Theme"</string>
+    <string name="edit_profile_title">"EDIT\nPROFILE"</string>
+    <string name="theme_dark">"Dark"</string>
+    <string name="theme_light">"Light"</string>
+    <string name="theme_system">"System"</string>
+    <string name="friends">"Friends"</string>
+    <string name="calendar">"Calendar"</string>
+    <string name="search">"Search"</string>
+    <string name="new_story">"NEW STORY"</string>
+    <string name="edit_story">"EDIT STORY"</string>
+    <string name="story_title_placeholder">"Story title"</string>
+    <string name="text_label">"TEXT"</string>
+    <string name="char_count">"%1$d chars"</string>
+    <string name="story_placeholder">"Start writing your story..."</string>
+    <string name="draft_restored_clear">"Draft restored. Clear?"</string>
+    <string name="tag_friend">"Tag %1$s?"</string>
+    <string name="stories">"Stories"</string>
+    <string name="edit_action">"Edit"</string>
+    <string name="tag_friend_action">"Tag friend"</string>
+    <string name="delete_action">"Delete"</string>
+    <string name="search_stories">"Search stories"</string>
+    <string name="friends_title">"FRIENDS"</string>
+    <string name="friends_count">"%1$d of %2$d"</string>
+    <string name="no_friends_yet">"You haven't added any friends yet"</string>
+    <string name="new_friend">"NEW FRIEND"</string>
+    <string name="add_friend">"ADD FRIEND"</string>
+    <string name="add_friend_short">"Add a friend"</string>
+    <string name="add_friend_hint1">"Tag them in your stories, even if they haven't installed the app yet"</string>
+    <string name="add_friend_hint2">"You can exchange memories later when you're nearby"</string>
+    <string name="delete_friend_alert_title">"Do you want to delete this friend and all received stories?"</string>
+    <string name="delete_friend_and_stories">"Delete friend and all stories"</string>
+    <string name="delete_friend_only">"Delete friend"</string>
+    <string name="searching_friend">"searching for %1$s..."</string>
+    <string name="friend_nearby">"%1$s is nearby"</string>
+    <string name="wants_to_exchange">"and wants to exchange stories"</string>
+    <string name="not_found">"not found"</string>
+    <string name="find_friend">"FIND %1$s"</string>
+    <string name="shared_stories">"Shared stories"</string>
+    <string name="untold_stories">"Unsent stories"</string>
+    <string name="last_sync">"Last sync"</string>
+    <string name="tell_stories">"SHARE STORIES"</string>
+    <string name="friend_is_waiting">"%1$s is waiting"</string>
+    <string name="start_exchange">"start story exchange"</string>
+    <string name="delete_friend">"DELETE FRIEND"</string>
+    <string name="suggestion">"SUGGESTION"</string>
+    <string name="friend_profile_diff_hint">"Your friend set a different name and color for their profile"</string>
+    <string name="apply">"APPLY"</string>
+    <string name="binding">"LINKED"</string>
+    <string name="friend_linked_to">"%1$s is linked to %2$s's account"</string>
+    <string name="unlink">"UNLINK"</string>
+    <string name="our_stories_with">"Our stories with %1$s"</string>
+    <string name="my_untold_stories">"My unsent stories"</string>
+    <string name="create_friend_profile">"CREATE FRIEND PROFILE"</string>
+    <string name="friend_not_nearby">"Friend is not nearby"</string>
+    <string name="get_friend_profile">"GET FRIEND PROFILE"</string>
+    <string name="friend_nearby_start_sync">"Friend is nearby — start sync"</string>
+    <plurals name="days_count">
+        <item quantity="one">"%1$d day"</item>
+        <item quantity="other">"%1$d days"</item>
+    </plurals>
+    <plurals name="stories_count">
+        <item quantity="one">"%1$d story"</item>
+        <item quantity="other">"%1$d stories"</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">"%1$d entry"</item>
+        <item quantity="other">"%1$d entries"</item>
+    </plurals>
+    <string name="sync_searching">"Searching for nearby users..."</string>
+    <string name="sync_connecting">"Connecting users..."</string>
+    <string name="sync_exchanging_info">"Exchanging information..."</string>
+    <string name="sync_friend_nearby">"Friend is nearby and ready"</string>
+    <string name="sync_waiting_approval">"Waiting for story exchange approval..."</string>
+    <string name="sync_telling_stories">"Sharing stories..."</string>
+    <string name="sync_completed">"Story exchange completed!"</string>
+    <string name="cloud_sync_failed">"Couldn’t sync with iCloud"</string>
+    <string name="cloud_sync_retry">"Try Again"</string>
+    <string name="cloud_sync_later">"Later"</string>
+    <string name="cloud_sync_storage_full">"Your iCloud storage is full. Free up space or upgrade your storage in iCloud settings, then try again."</string>
+    <string name="cloud_sync_message">"Check your internet connection and iCloud settings, then try again."</string>
+    <string name="sync_error">"Exchange error: %1$s"</string>
+    <string name="sync_error_not_connected">"Not connected to user."</string>
+    <string name="sync_error_user_rejected">"User rejected the exchange."</string>
+    <string name="sync_error_cancelled">"Exchange cancelled."</string>
+    <string name="sync_error_disconnected">"Connection to user lost."</string>
+    <string name="sync_searching_name">"searching for %1$s..."</string>
+    <string name="sync_telling">"sharing stories"</string>
+    <string name="sync_stories_met">"stories have met"</string>
+    <string name="sync_great_sharing">"great that you shared"</string>
+    <string name="sync_failed">"something went wrong"</string>
+    <string name="sync_waiting_confirmation">"waiting for confirmation"</string>
+    <string name="sync_exchange_with">"exchange stories with %1$s?"</string>
+    <string name="sync_cancel">"CANCEL"</string>
+    <string name="sync_exchange">"EXCHANGE"</string>
+    <string name="sync_received_stories">"received stories: %1$d"</string>
+    <string name="sync_view_stories">"VIEW STORIES"</string>
+    <string name="stories_from">"Stories from %1$s"</string>
+    <string name="welcome_title">"Welcome aboard! 🎉"</string>
+    <string name="welcome_text">"%1$s, this is your space for stories. Save bright moments, tag friends, and share memories when you meet.\n\nYou know that feeling when you're scrolling through your phone gallery and suddenly stumble upon a photo that takes you back to a long-forgotten moment? Memories that seemed lost somewhere deep in your mind suddenly come alive!\n\nThis app was made exactly for that. Save more happy moments, collect them as stories, and revisit them together with friends."</string>
+    <string-array name="current_day_texts">
+        <item>"How was your day?"</item>
+        <item>"So, how did it go?"</item>
+        <item>"This day has its own story"</item>
+        <item>"What do you want to remember today?"</item>
+        <item>"Let's save this day"</item>
+        <item>"A few words is already a story"</item>
+        <item>"I can already see you remembering this story in a couple of years"</item>
+        <item>"Write it down while it's fresh"</item>
+    </string-array>
+    <string-array name="old_day_texts">
+        <item>"Remember this day?"</item>
+        <item>"Seems like there's something to recall"</item>
+        <item>"What stayed in your memory?"</item>
+        <item>"This day still has a chance to become a story"</item>
+        <item>"Oh, what happened on this day?"</item>
+        <item>"Time to remember something good"</item>
+        <item>"It's never too late to write down something important"</item>
+        <item>"Something interesting must have happened"</item>
+        <item>"Try to go back to that day"</item>
+    </string-array>
+    <string-array name="future_day_texts">
+        <item>"Any plans for this day?"</item>
+        <item>"What will this day be like?"</item>
+        <item>"Planning something nice?"</item>
+        <item>"The story is yet to come ✨"</item>
+        <item>"Let the future have a little hint."</item>
+    </string-array>
+    <string name="help_exchange_title">"Story Exchange"</string>
+    <string name="help_add_friend_title">"Adding a Friend"</string>
+    <string name="help_exchange_block1">"**Meet your friend**\nTo share stories you need to *physically* be near your friend.\n\nDon't worry if you couldn't share a story right after writing it. Stories love being remembered a bit later"</string>
+    <string name="help_exchange_note1">"You don't need to bring phones close together, being within 10-15 meters is enough"</string>
+    <string name="help_exchange_warning1">"If you bring phones too close — *Apple AirDrop* will activate and you'll exchange contacts, that's not what we need"</string>
+    <string name="help_exchange_block2">"Press the data transfer buttons **simultaneously**"</string>
+    <string name="help_exchange_note2">"You don't need to press at the exact same second, a gap of 8-10 seconds is fine"</string>
+    <string name="help_exchange_block3">"**Wait for the story exchange**"</string>
+    <string name="help_exchange_note3">"If the connection was lost, go back to the friend screen and try exchanging stories again"</string>
+    <string name="help_add_block1">"To tag a friend in stories you need to add them to your friends list"</string>
+    <string name="help_add_note1">"Don't worry, to start writing shared stories your friend doesn't need to be nearby. They don't even need to download the app"</string>
+    <string name="help_add_block2">"**If your friend is not nearby** \n\n 1.  Press \"Add Friend\" and select \"Create Friend Profile\"\n 2.  Enter name and choose a color\n 3.  **Great!** From now on you can tag this friend in your stories\n\n 4.  When you meet, simultaneously press \"Share Stories\" in the created profile\n 5.  Wait for the data exchange to complete"</string>
+    <string name="help_add_note2">"After this, the friend profile you created will be linked to the profile created by your friend"</string>
+    <string name="help_add_block3">"**If your friend is nearby** \n\n 1.  Press \"Add Friend\" and select \"Get Friend Profile\"\n 2.  Your friend should also press \"Get Friend Profile\" or \"Share Stories\" if they already created your profile\n 3.  Wait for synchronization\n 4.  **Great!** From now on you can tag this friend in your stories\n"</string>
+    <string name="help_add_warning">"If the friend wasn't found during search, you can go back and press \"Get Friend Profile\" again"</string>
+    <string name="notifications_enabled">"Notifications"</string>
+    <string name="daily_reminder_enabled">"Remind me to write stories"</string>
+    <string name="reminder_time">"Reminder time"</string>
+    <string name="memory_reminder_enabled">"Notify me about interesting memories"</string>
+    <string name="memory_reminder_frequency">"No more than once a week"</string>
+    <string name="memory_notification_title">"Time to remember ✨"</string>
+    <string name="memory_notification_body">"You have some interesting memories to revisit"</string>
+    <string-array name="notification_reminder_titles">
+        <item>"How was your day? ✨"</item>
+        <item>"Don't forget to save this day"</item>
+        <item>"Your stories are waiting for you"</item>
+        <item>"How about writing a few lines?"</item>
+        <item>"Pssssss, feel like writing some stories?"</item>
+        <item>"Yay! It's story time!"</item>
+        <item>""</item>
+    </string-array>
+    <string-array name="notification_reminder_bodies">
+        <item>"Even a few words can become a memory you'll cherish later"</item>
+        <item>"The best stories are written while the feelings are still fresh"</item>
+        <item>"Take a minute to save something important"</item>
+        <item>"The Bible wasn't written in a day either"</item>
+        <item>"I'm sure there's something from today worth writing about"</item>
+        <item>"Imagine how wonderful it will be to look back on today in 5 years"</item>
+        <item>"Let's write a letter to our future selves"</item>
+    </string-array>
+    <string name="notification_prompt_title">"Would you like reminders to write your stories?"</string>
+    <string name="notification_prompt_message">"I can remind you to write your stories every day. You can choose a convenient time in the settings"</string>
+    <string name="enable_notifications">"Enable"</string>
+    <string name="not_now">"Not now"</string>
+    <string name="notification_denied_message">"Notifications are disabled in system settings. Enable them to receive reminders."</string>
+    <string name="notification_open_settings">"OPEN SETTINGS"</string>
+    <string name="cloud_and_backups">"Cloud &amp; backups"</string>
+    <string name="backup_error">"Error"</string>
+    <string name="backup_last_sync">"Last successful sync"</string>
+    <string name="backup_no_sync">"No successful sync yet"</string>
+    <string name="backup_retry_sync">"Sync again"</string>
+    <string name="backup_syncing">"Syncing…"</string>
+    <string name="backup_sync_failed">"Sync failed"</string>
+    <string name="backup_sync_succeeded">"Successful"</string>
+    <string name="backup_no_status">"No status yet"</string>
+    <string name="backups_title">"Backups"</string>
+    <string name="backup_description">"We save backups of all your stories and friends on this device every 2 days. For extra peace of mind, you can also save them anywhere you like."</string>
+    <string name="backup_create">"Create backup"</string>
+    <string name="backup_import">"Import backup"</string>
+    <string name="backup_import_success_title">"Backup imported"</string>
+    <string name="backup_import_success_message">"The backup was imported successfully. You can now restore it."</string>
+    <string name="backup_empty">"No backups yet"</string>
+    <string name="backup_stories">"Number of stories"</string>
+    <string name="backup_friends">"Number of friends"</string>
+    <string name="backup_download">"Download"</string>
+    <string name="backup_restore">"Restore"</string>
+    <string name="restore_conflicts">"Matching records found"</string>
+    <string name="restore_replace">"Replace"</string>
+    <string name="restore_skip">"Skip"</string>
+    <string name="restore_conflict_description">"Replace existing records with the backup or skip them? New records will be added."</string>
+    <string name="restore_complete">"Backup restored"</string>
+    <string name="restore_invalid">"The backup file is damaged or unavailable."</string>
+    <string name="restore_sync_busy">"Wait for sync to finish and try again."</string>
+    <string name="days_and_stories">%1$s · %2$s</string>
+</resources>
