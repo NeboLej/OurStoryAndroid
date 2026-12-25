@@ -109,6 +109,9 @@ class AppStore(
                     }
                 }
                 storageError = null
+                if (action is AppAction.LoadData || action is AppAction.EditProfile) {
+                    appCoordinator.checkOnboardingNeeded(user)
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {

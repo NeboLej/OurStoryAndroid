@@ -1,24 +1,69 @@
 package com.nebo.ourstory.UI
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nebo.ourstory.App.AppAction
+import com.nebo.ourstory.App.AppStoreProtocol
 import com.nebo.ourstory.R
 import com.nebo.ourstory.Resources.Font.Font
+import com.nebo.ourstory.Services.LocalL10n
+import com.nebo.ourstory.UI.LaunchScreen.LaunchScreen
+import com.nebo.ourstory.UI.OnboardingScreen.OnboardingScreen
+import com.nebo.ourstory.UI.OnboardingScreen.OnboardingScreenStore
 
 sealed interface ScreenType {
+    data object Launch : ScreenType
+    data object Onboarding : ScreenType
+    data object LoadError : ScreenType
     data object Home : ScreenType
 }
 
 @Composable
-fun ScreenBuilder(screen: ScreenType) {
-    when (screen) {
-        ScreenType.Home -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.app_name), style = Font.mySemiBold(32))
+fun ScreenBuilder(appStore: AppStoreProtocol) {
+    var launchCompleted by rememberSaveable { mutableStateOf(false) }
+    val coordinator = appStore.appCoordinator
+    val screen = when {
+        !launchCompleted -> ScreenType.Launch
+        appStore.isLoaded -> coordinator.fullScreenCover ?: coordinator.currentScreen
+        appStore.storageError != null -> ScreenType.LoadError
+        else -> ScreenType.Launch
+    }
+    Crossfade(screen, label = "Startup") { destination ->
+        when (destination) {
+            ScreenType.Launch -> LaunchScreen { launchCompleted = true }
+            ScreenType.Onboarding -> OnboardingScreen(
+                viewModel { OnboardingScreenStore(appStore, createSavedStateHandle()) }
+            )
+            ScreenType.LoadError -> Column(
+                Modifier.fillMaxSize().padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(stringResource(R.string.local_load_error))
+                TextButton(onClick = { appStore.send(AppAction.LoadData) }) {
+                    Text(LocalL10n.current.cloudSyncRetry)
+                }
+            }
+            ScreenType.Home -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(stringResource(R.string.app_name), style = Font.mySemiBold(32))
+            }
         }
     }
 }

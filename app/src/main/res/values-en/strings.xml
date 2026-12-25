@@ -241,4 +241,6 @@
     <string name="restore_invalid">"The backup file is damaged or unavailable."</string>
     <string name="restore_sync_busy">"Wait for sync to finish and try again."</string>
     <string name="days_and_stories">%1$s · %2$s</string>
+    <string name="local_load_error">Could not load stories.</string>
+    <string name="profile_save_error">Could not save your profile. Please try again.</string>
 </resources>

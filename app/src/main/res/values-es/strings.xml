@@ -241,4 +241,6 @@
     <string name="restore_invalid">"El archivo de copia está dañado o no está disponible."</string>
     <string name="restore_sync_busy">"Espera a que termine la sincronización e inténtalo de nuevo."</string>
     <string name="days_and_stories">%1$s · %2$s</string>
+    <string name="local_load_error">No se pudieron cargar las historias.</string>
+    <string name="profile_save_error">No se pudo guardar el perfil. Inténtalo de nuevo.</string>
 </resources>

@@ -247,4 +247,6 @@
     <string name="restore_invalid">"Файл бэкапа повреждён или недоступен."</string>
     <string name="restore_sync_busy">"Дождитесь завершения синхронизации и повторите попытку."</string>
     <string name="days_and_stories">%1$s · %2$s</string>
+    <string name="local_load_error">Не удалось загрузить истории.</string>
+    <string name="profile_save_error">Не удалось сохранить профиль. Попробуйте ещё раз.</string>
 </resources>

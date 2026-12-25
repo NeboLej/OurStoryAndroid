@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
             ProvideLanguage(localeManager.currentLanguage) {
                 OurStoryTheme(theme) {
                     Surface {
-                        ScreenBuilder(appStore.appCoordinator.currentScreen)
+                        ScreenBuilder(appStore)
                     }
                 }
             }
