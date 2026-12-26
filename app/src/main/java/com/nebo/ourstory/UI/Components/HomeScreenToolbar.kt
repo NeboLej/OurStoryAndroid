@@ -37,6 +37,7 @@ fun HomeScreenToolbar(
     hasMemories: Boolean = false,
     onFriends: () -> Unit,
     onCalendar: () -> Unit,
+    onMemories: () -> Unit,
     onSearch: () -> Unit,
     onNewNote: () -> Unit
 ) {
@@ -75,7 +76,7 @@ fun HomeScreenToolbar(
                 MenuItem(strings.calendar, onClick = onCalendar) { ink ->
                     calendarIcon(ink)
                 }
-                MenuItem(strings.memories, accent = hasMemories) { ink ->
+                MenuItem(strings.memories, accent = hasMemories, onClick = onMemories) { ink ->
                     sparkle(ink, 10f, 10f, 5.8f)
                     sparkle(ink, 3.2f, 5f, 3f)
                     sparkle(ink, 7.5f, 1.8f, 1.7f)

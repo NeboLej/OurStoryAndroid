@@ -165,7 +165,7 @@ class WeekCalendarViewTest {
         compose.onNodeWithText("Друзья").assertIsDisplayed().assertHasClickAction()
         compose.onNodeWithText("Календарь").assertIsDisplayed().assertHasClickAction()
         compose.onNodeWithText("Поиск").assertIsDisplayed().assertHasClickAction()
-        compose.onNodeWithText("Моменты").assertIsDisplayed().assertIsNotEnabled().assertHasNoClickAction()
+        compose.onNodeWithText("Моменты").assertIsDisplayed().assertHasClickAction()
         compose.onNodeWithContentDescription("НОВАЯ ИСТОРИЯ").assertIsDisplayed().assertHasClickAction()
         compose.onNodeWithTag("day-2027-01-01").assertIsSelected()
         val pager = compose.onNodeWithTag("weekPager")

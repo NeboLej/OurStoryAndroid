@@ -22,6 +22,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.Models.NoteFilter
+import com.nebo.ourstory.Models.BaseDate
+import com.nebo.ourstory.Services.EmojiTranslator.EmojiTranslator
+import com.nebo.ourstory.Services.MemoriesService
+import com.nebo.ourstory.UI.Components.WeekCalendar.rememberLocalDay
+import com.nebo.ourstory.UI.MemoriesScreen.*
+import androidx.compose.runtime.LaunchedEffect
+import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.nebo.ourstory.UI.CalendarScreen.CalendarScreen
 import com.nebo.ourstory.UI.SettingScreen.*
 import com.nebo.ourstory.UI.HelpScreen.*
@@ -60,6 +69,8 @@ sealed interface ScreenType {
     data object Backups : ScreenType
     data object Notifications : ScreenType
     data object Setting : ScreenType
+    data object Memories : ScreenType
+    data class MemoryDay(val day: LocalDate) : ScreenType
     data object Search : ScreenType
     data object Calendar : ScreenType
     data object Friends : ScreenType
@@ -82,6 +93,17 @@ fun ScreenBuilder(
         NotificationScreenStore(appStore, NotificationService(context, appStore.userDefaultsManager))
     }
     NotificationHost(notifications, coordinator)
+    val memories = viewModel {
+        MemoriesScreenStore(appStore, MemoriesService(translate = EmojiTranslator(context.assets)::translate))
+    }
+    val (today, zone) = rememberLocalDay()
+    val notes = appStore.allNotes
+    LaunchedEffect(appStore.isLoaded, notes, today, zone) {
+        if (!appStore.isLoaded) return@LaunchedEffect
+        val dates = withContext(Dispatchers.Default) { notes.mapTo(hashSetOf()) { it.date.atZone(zone).toLocalDate() } }
+        notifications.updateDates(dates)
+        memories.refresh(notes, today, zone)
+    }
     val screen = when {
         !launchCompleted -> ScreenType.Launch
         appStore.isLoaded -> coordinator.fullScreenCover ?: coordinator.currentScreen
@@ -123,6 +145,13 @@ fun ScreenBuilder(
                 val owner = rememberViewModelStoreOwner()
                 SettingScreen(viewModel(viewModelStoreOwner = owner) { SettingScreenStore(appStore) }, themes, locales)
             }
+            ScreenType.Memories -> MemoriesScreen(memories)
+            is ScreenType.MemoryDay -> {
+                val owner = rememberViewModelStoreOwner()
+                NoteListScreen(memoryDate(destination.day), viewModel(viewModelStoreOwner = owner) {
+                    NoteListScreenStore(appStore, NoteFilter.ByDate(BaseDate(destination.day)))
+                }, coordinator::back)
+            }
             ScreenType.Search -> SearchScreen(viewModel { SearchScreenStore(appStore) })
             ScreenType.Calendar -> CalendarScreen(viewModel { CalendarScreenStore(appStore) })
             ScreenType.Friends -> FriendListScreen(viewModel { FriendListScreenStore(appStore) })
@@ -140,7 +169,7 @@ fun ScreenBuilder(
                     NoteListScreenStore(appStore, filter)
                 }, coordinator::back)
             }
-            ScreenType.Home -> HomeScreen(viewModel { HomeScreenStore(appStore) })
+            ScreenType.Home -> HomeScreen(viewModel { HomeScreenStore(appStore) }, memories.state.memories.isNotEmpty())
         }
     }
     if (coordinator.creatingFriend) {

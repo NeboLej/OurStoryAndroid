@@ -50,7 +50,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun HomeScreen(store: HomeScreenStore) {
+fun HomeScreen(store: HomeScreenStore, hasMemories: Boolean = false) {
     val state = store.state
     val filter = NoteFilter.ByDate(BaseDate(state.selectedDate))
     val listStore = viewModel<NoteListScreenStore>(key = "homeNotes") { store.createNoteListStore(filter) }
@@ -120,6 +120,8 @@ fun HomeScreen(store: HomeScreenStore) {
         if (picking) {
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing.union(WindowInsets(bottom = 16.dp))))
         } else HomeScreenToolbar(
+            hasMemories = hasMemories,
+            onMemories = { store.send(HomeScreenAction.ToMemories) },
             onSearch = { store.send(HomeScreenAction.ToSearch) },
             onCalendar = { store.send(HomeScreenAction.ToCalendar) },
             onFriends = { store.send(HomeScreenAction.ToFriendsList) },

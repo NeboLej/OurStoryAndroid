@@ -133,12 +133,17 @@ fun NotificationScreen(store: NotificationScreenStore) {
                     .padding(horizontal = 10.dp, vertical = 6.dp), style = Font.myMedium(16), color = ink)
             }
             HorizontalDivider(Modifier.padding(start = 40.dp), 0.5.dp, ink.copy(alpha = 0.15f))
+            ToggleRow(Glyph.Sparkles, strings.memoryReminderEnabled, state.memoryEnabled,
+                reminder.notificationsEnabled, "memoryReminderEnabled", strings.memoryReminderFrequency) {
+                store.send(ToggleMemoryReminder(it))
+            }
+            HorizontalDivider(Modifier.padding(start = 40.dp), 0.5.dp, ink.copy(alpha = 0.15f))
         }
     }
 }
 
 @Composable
-private fun ToggleRow(icon: Glyph, title: String, checked: Boolean, enabled: Boolean, tag: String, change: (Boolean) -> Unit) {
+private fun ToggleRow(icon: Glyph, title: String, checked: Boolean, enabled: Boolean, tag: String, subtitle: String? = null, change: (Boolean) -> Unit) {
     val colors = LocalColors.current
     val ink = colors.textMulticolor
     Row(Modifier.fillMaxWidth().testTag(tag).toggleable(checked, enabled = enabled, role = Role.Switch,
@@ -147,7 +152,10 @@ private fun ToggleRow(icon: Glyph, title: String, checked: Boolean, enabled: Boo
         Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) {
             Symbol(icon, ink.copy(alpha = if (enabled) 0.7f else 0.25f))
         }
-        Text(title, Modifier.weight(1f), style = Font.myRegular(16), color = ink.copy(alpha = if (enabled) 1f else 0.35f))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = Font.myRegular(16), color = ink.copy(alpha = if (enabled) 1f else 0.35f))
+            if (subtitle != null) Text(subtitle, style = Font.myRegular(13), color = ink.copy(alpha = if (enabled) 0.6f else 0.25f))
+        }
         Switch(checked, onCheckedChange = null, enabled = enabled,
             colors = SwitchDefaults.colors(checkedTrackColor = colors.myPrimaryColor, checkedThumbColor = colors.titleDarkColor))
     }

@@ -26,6 +26,9 @@ abstract class StoryDao {
     @Query("SELECT id FROM friend")
     protected abstract suspend fun friendIDs(): List<UUID>
 
+    @Query("SELECT DISTINCT date FROM note")
+    abstract suspend fun noteDates(): List<Instant>
+
     @Query("SELECT id FROM note")
     protected abstract suspend fun noteIDs(): List<UUID>
 

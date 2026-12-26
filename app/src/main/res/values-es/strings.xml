@@ -190,7 +190,7 @@
     <string name="daily_reminder_enabled">"Recuérdame escribir historias"</string>
     <string name="reminder_time">"Hora del recordatorio"</string>
     <string name="memory_reminder_enabled">"Avisarme de recuerdos interesantes"</string>
-    <string name="memory_reminder_frequency">"Como máximo una vez por semana"</string>
+    <string name="memory_reminder_frequency">"Como máximo una vez cada cinco días"</string>
     <string name="memory_notification_title">"Es hora de recordar ✨"</string>
     <string name="memory_notification_body">"Tienes recuerdos interesantes para revivir"</string>
     <string-array name="notification_reminder_titles">

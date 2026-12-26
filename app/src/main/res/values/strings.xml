@@ -196,7 +196,7 @@
     <string name="daily_reminder_enabled">"Напоминать мне записывать истории"</string>
     <string name="reminder_time">"Время напоминания"</string>
     <string name="memory_reminder_enabled">"Сообщать об интересных воспоминаниях"</string>
-    <string name="memory_reminder_frequency">"Не чаще одного раза в неделю"</string>
+    <string name="memory_reminder_frequency">"Не чаще одного раза в пять дней"</string>
     <string name="memory_notification_title">"Время вспомнить ✨"</string>
     <string name="memory_notification_body">"Для тебя есть интересные воспоминания"</string>
     <string-array name="notification_reminder_titles">

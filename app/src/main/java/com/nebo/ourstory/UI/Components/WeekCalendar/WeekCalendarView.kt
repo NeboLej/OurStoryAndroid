@@ -1,5 +1,7 @@
 package com.nebo.ourstory.UI.Components.WeekCalendar
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -34,6 +36,7 @@ import androidx.core.content.ContextCompat
 import com.nebo.ourstory.Resources.Font.Font
 import com.nebo.ourstory.Services.LocalColors
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.abs
 
 @Composable
@@ -130,13 +133,19 @@ private fun DayCell(
 }
 
 @Composable
-internal fun rememberToday(): LocalDate {
+internal fun rememberToday(): LocalDate = rememberLocalDay().first
+
+@Composable
+internal fun rememberLocalDay(): Pair<LocalDate, ZoneId> {
     val context = LocalContext.current
-    var today by remember { mutableStateOf(LocalDate.now()) }
+    var today by remember { mutableStateOf(LocalDate.now() to ZoneId.systemDefault()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        today = LocalDate.now() to ZoneId.systemDefault()
+    }
     DisposableEffect(context) {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                today = LocalDate.now()
+                today = LocalDate.now() to ZoneId.systemDefault()
             }
         }
         val filter = IntentFilter(Intent.ACTION_DATE_CHANGED).apply {

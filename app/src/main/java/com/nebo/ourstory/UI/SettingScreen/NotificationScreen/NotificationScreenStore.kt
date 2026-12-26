@@ -9,10 +9,12 @@ import com.nebo.ourstory.UI.SettingScreen.NotificationScreen.NotificationScreenA
 
 class NotificationScreenStore(appStore: AppStoreProtocol, private val service: NotificationService) : BaseStore(appStore) {
     private val defaults = appStore.userDefaultsManager
-    var state by mutableStateOf(NotificationScreenState(defaults.reminder))
+    var state by mutableStateOf(NotificationScreenState(defaults.reminder, defaults.isMemoryReminderEnabled))
         private set
     private var fromPrompt = false
     val settingsIntent get() = service.settingsIntent()
+
+    fun updateDates(dates: Set<java.time.LocalDate>) = service.updateDates(dates)
 
     fun send(action: NotificationScreenAction) {
         val reminder = state.reminder
@@ -30,6 +32,11 @@ class NotificationScreenStore(appStore: AppStoreProtocol, private val service: N
             PermissionResult -> {
                 state = state.copy(requesting = false)
                 if (service.allowed) enable(fromPrompt) else send(CheckSystemPermission)
+            }
+            is ToggleMemoryReminder -> if (reminder.notificationsEnabled) {
+                defaults.isMemoryReminderEnabled = action.enabled
+                state = state.copy(memoryEnabled = action.enabled)
+                service.schedule()
             }
             is ToggleDailyReminder -> if (reminder.notificationsEnabled) save(reminder.copy(dailyEnabled = action.enabled))
             is ChangeReminderTime -> if (reminder.active) save(reminder.copy(time = action.time))

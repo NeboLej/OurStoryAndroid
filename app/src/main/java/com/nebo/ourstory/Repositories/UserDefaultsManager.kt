@@ -112,6 +112,14 @@ class UserDefaultsManager(private val db: SharedPreferences) {
         get() = db.getLong("scheduledReminder", 0L)
         set(value) { db.edit { putLong("scheduledReminder", value) } }
 
+    var scheduledMemory: Instant?
+        get() = db.getLong("scheduledMemory", 0L).takeIf { it > 0 }?.let(Instant::ofEpochMilli)
+        set(value) { db.edit { putLong("scheduledMemory", value?.toEpochMilli() ?: 0L) } }
+
+    var lastMemoryReminder: Instant?
+        get() = db.getLong("lastMemoryReminder", 0L).takeIf { it > 0 }?.let(Instant::ofEpochMilli)
+        set(value) { db.edit { putLong("lastMemoryReminder", value?.toEpochMilli() ?: 0L) } }
+
     var lastReminderDay: LocalDate?
         get() = db.getString("lastReminderDay", null)?.let(LocalDate::parse)
         set(value) { db.edit { putString("lastReminderDay", value?.toString()) } }

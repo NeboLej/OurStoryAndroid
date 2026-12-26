@@ -50,6 +50,31 @@ class SettingScreenIntegrationTest {
         return app
     }
 
+    @Test fun memoriesGameOpensStoryDayAndReturnsToList() {
+        val app = start()
+        val day = java.time.LocalDate.now().minusMonths(1)
+        val note = Note(date = day.atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant(),
+            text = "Зимний вечер", friends = emptyList())
+        runBlocking { app.send(AppAction.AddNewNote(note)).join() }
+        compose.onNodeWithContentDescription(ru.back).performClick()
+        compose.onNodeWithText(ru.memories).performClick()
+        compose.waitUntil(10000) { compose.onAllNodesWithText(ru.memoriesOpenStory).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(ru.memoriesOpenStory).performClick()
+        compose.onNodeWithText(ru.memoriesRecallDay).performClick()
+        compose.onNodeWithTag("note-${note.id}").assertExists()
+        compose.onNodeWithContentDescription(ru.back).performClick()
+        compose.onNodeWithText(ru.memoriesTodayHeading).assertExists()
+        compose.onNodeWithContentDescription(ru.memoriesGame).performClick()
+        compose.onNodeWithText(ru.memoriesOpenStory).performClick()
+        compose.onNodeWithText(ru.memoriesNext).performClick()
+        compose.onNodeWithText(ru.memoriesTodayHeading).assertExists()
+    }
+
+    @Test fun bundledDictionariesTranslateBothLanguages() {
+        val translator = com.nebo.ourstory.Services.EmojiTranslator.EmojiTranslator(context.assets)
+        assertEquals("🐈 🐕!\n🐈 🐕", translator.translate("Кот собака!\ncat dog"))
+    }
+
     @After fun close() {
         db.close()
         context.deleteDatabase(key)
@@ -123,7 +148,7 @@ class SettingScreenIntegrationTest {
         compose.onNodeWithTag("notificationsEnabled").assertIsOff()
         compose.onNodeWithTag("dailyReminderEnabled").assertIsNotEnabled().assertIsOff()
         compose.onNodeWithTag("reminderTime").assertIsNotEnabled()
-        compose.onNodeWithText(ru.memoryReminderEnabled).assertDoesNotExist()
+        compose.onNodeWithTag("memoryReminderEnabled").assertIsNotEnabled().assertIsOn()
         compose.onNodeWithContentDescription(ru.back).performClick()
         compose.onNodeWithText(ru.edit).assertIsDisplayed()
     }

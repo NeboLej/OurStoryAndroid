@@ -38,6 +38,14 @@ class AppCoordinator {
         if (currentScreen == ScreenType.Home) path.add(ScreenType.Setting)
     }
 
+    fun toMemories() {
+        if (currentScreen == ScreenType.Home) path.add(ScreenType.Memories)
+    }
+
+    fun toMemoryDay(day: java.time.LocalDate) {
+        if (currentScreen == ScreenType.Memories) path.add(ScreenType.MemoryDay(day))
+    }
+
     fun toSearch() {
         if (currentScreen == ScreenType.Home) path.add(ScreenType.Search)
     }
