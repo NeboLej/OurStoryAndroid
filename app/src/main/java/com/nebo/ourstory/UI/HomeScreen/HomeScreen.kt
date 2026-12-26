@@ -133,6 +133,7 @@ fun HomeScreen(store: HomeScreenStore, themes: ThemeManager, locales: LocaleMana
         if (picking) {
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing.union(WindowInsets(bottom = 16.dp))))
         } else HomeScreenToolbar(
+            onCalendar = { store.send(HomeScreenAction.ToCalendar) },
             onFriends = { store.send(HomeScreenAction.ToFriendsList) },
             onNewNote = { store.send(HomeScreenAction.CreateNewNote) }
         )

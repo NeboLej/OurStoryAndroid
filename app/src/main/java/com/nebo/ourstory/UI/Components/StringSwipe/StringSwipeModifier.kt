@@ -40,24 +40,34 @@ internal object StringSwipe {
 }
 
 @Composable
-internal fun Modifier.stringSwipe(enabled: Boolean, onCommit: (Int) -> Unit): Modifier {
+internal fun Modifier.stringSwipe(
+    enabled: Boolean,
+    vertical: Boolean = false,
+    canPull: (Int) -> Boolean = { true },
+    onCommit: (Int) -> Unit
+): Modifier {
     if (!enabled) return this
     val insets = WindowInsets.systemGestures
     val direction = LocalLayoutDirection.current
     val haptics = LocalHapticFeedback.current
     val color = LocalColors.current.myPrimaryColor
+    val allowed by rememberUpdatedState(canPull)
     val commit by rememberUpdatedState(onCommit)
     val scope = rememberCoroutineScope()
     var bend by remember { mutableFloatStateOf(0f) }
     var anchor by remember { mutableFloatStateOf(0f) }
-    var fromLeft by remember { mutableStateOf(false) }
-    return pointerInput(insets, direction, haptics) {
+    var fromStart by remember { mutableStateOf(false) }
+    return pointerInput(insets, direction, haptics, vertical) {
         var release: Job? = null
         try {
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                 if (!StringSwipe.canStart(down.position.x, size.width,
                         insets.getLeft(this, direction), insets.getRight(this, direction))) return@awaitEachGesture
+                // Only an edge already visible at touch-down can initiate a pull.
+                val previous = allowed(-1)
+                val next = allowed(1)
+                if (!previous && !next) return@awaitEachGesture
                 val tracker = VelocityTracker()
                 tracker.addPointerInputChange(down)
                 var dragging = false
@@ -67,24 +77,29 @@ internal fun Modifier.stringSwipe(enabled: Boolean, onCommit: (Int) -> Unit): Mo
                     if (change.id != down.id || change.isConsumed) break
                     tracker.addPointerInputChange(change)
                     val delta = change.position - down.position
+                    val distance = if (vertical) delta.y else delta.x
+                    val cross = if (vertical) delta.x else delta.y
+                    val permitted = if (distance > 0) previous else next
                     if (!dragging) {
                         if (!change.pressed) break
                         if (delta.getDistance() < viewConfiguration.touchSlop) continue
-                        if (abs(delta.x) <= abs(delta.y)) break
+                        if (!permitted || abs(distance) <= abs(cross)) break
                         release?.cancel()
                         dragging = true
                     }
                     change.consume()
                     if (!change.pressed) {
-                        offset = StringSwipe.dayOffset(delta.x / density, tracker.calculateVelocity().x / density)
+                        val velocity = tracker.calculateVelocity()
+                        val speed = if (vertical) velocity.y else velocity.x
+                        if (permitted) offset = StringSwipe.dayOffset(distance / density, speed / density)
                         break
                     }
-                    fromLeft = delta.x > 0
-                    anchor = change.position.y
-                    bend = StringSwipe.bend(delta.x / density) * density
+                    fromStart = distance > 0
+                    anchor = if (vertical) change.position.x else change.position.y
+                    bend = if (permitted) StringSwipe.bend(distance / density) * density else 0f
                 }
                 if (!dragging) return@awaitEachGesture
-                if (offset != 0) {
+                if (offset != 0 && allowed(offset)) {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     commit(offset)
                 }
@@ -102,14 +117,21 @@ internal fun Modifier.stringSwipe(enabled: Boolean, onCommit: (Int) -> Unit): Mo
         drawContent()
         val depth = bend
         if (depth <= 0f || scope.coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@drawWithContent
-        val edge = if (fromLeft) 0f else size.width
-        val x = if (fromLeft) depth else size.width - depth
-        val y = anchor.coerceIn(0f, size.height)
-        val rest = size.height - y
+        val length = if (vertical) size.width else size.height
+        val edge = if (fromStart) 0f else if (vertical) size.height else size.width
+        val peak = if (fromStart) depth else edge - depth
+        val along = anchor.coerceIn(0f, length)
+        val rest = length - along
         val path = Path().apply {
-            moveTo(edge, 0f)
-            cubicTo(edge, y / 2, x, y * 0.75f, x, y)
-            cubicTo(x, y + rest / 4, edge, y + rest / 2, edge, size.height)
+            if (vertical) {
+                moveTo(0f, edge)
+                cubicTo(along / 2, edge, along * 0.75f, peak, along, peak)
+                cubicTo(along + rest / 4, peak, along + rest / 2, edge, length, edge)
+            } else {
+                moveTo(edge, 0f)
+                cubicTo(edge, along / 2, peak, along * 0.75f, peak, along)
+                cubicTo(peak, along + rest / 4, edge, along + rest / 2, edge, length)
+            }
         }
         val opacity = (depth / 6.dp.toPx()).coerceIn(0f, 1f)
         drawPath(path, color, alpha = 0.15f * opacity)

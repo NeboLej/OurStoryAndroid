@@ -15,6 +15,10 @@ class AppCoordinator {
     var creatingFriend by mutableStateOf(false)
         private set
 
+    fun toCalendar() {
+        if (currentScreen == ScreenType.Home) path.add(ScreenType.Calendar)
+    }
+
     fun toFriends() {
         if (currentScreen == ScreenType.Home) path.add(ScreenType.Friends)
     }

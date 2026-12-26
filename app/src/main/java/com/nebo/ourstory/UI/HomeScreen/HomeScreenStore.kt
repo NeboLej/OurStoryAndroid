@@ -38,6 +38,7 @@ class HomeScreenStore(appStore: AppStoreProtocol) : BaseStore(appStore) {
                 appStore.send(AppAction.SelectedDate(date))
             }
             HomeScreenAction.CreateNewNote -> appStore.appCoordinator.toNote()
+            HomeScreenAction.ToCalendar -> appStore.appCoordinator.toCalendar()
             HomeScreenAction.ToFriendsList -> appStore.appCoordinator.toFriends()
             HomeScreenAction.ToSettings -> settingsVisible = true
             HomeScreenAction.DismissSettings -> settingsVisible = false

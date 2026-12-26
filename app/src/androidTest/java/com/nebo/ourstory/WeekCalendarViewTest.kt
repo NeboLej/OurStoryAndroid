@@ -13,6 +13,7 @@ import com.nebo.ourstory.Repositories.Room.Base.DatabaseManager
 import com.nebo.ourstory.Repositories.UserDefaultsManager
 import com.nebo.ourstory.Resources.Localization.L10n
 import com.nebo.ourstory.Services.*
+import com.nebo.ourstory.UI.CalendarScreen.*
 import com.nebo.ourstory.UI.HomeScreen.HomeScreen
 import com.nebo.ourstory.UI.HomeScreen.HomeScreenStore
 import java.time.LocalDate
@@ -162,7 +163,8 @@ class WeekCalendarViewTest {
         }
         compose.onNodeWithText("Декабрь 2026").assertIsDisplayed()
         compose.onNodeWithText("Друзья").assertIsDisplayed().assertHasClickAction()
-        listOf("Календарь", "Моменты", "Поиск").forEach {
+        compose.onNodeWithText("Календарь").assertIsDisplayed().assertHasClickAction()
+        listOf("Моменты", "Поиск").forEach {
             compose.onNodeWithText(it).assertIsDisplayed().assertIsNotEnabled().assertHasNoClickAction()
         }
         compose.onNodeWithContentDescription("НОВАЯ ИСТОРИЯ").assertIsDisplayed().assertHasClickAction()
@@ -186,5 +188,37 @@ class WeekCalendarViewTest {
         compose.onNodeWithContentDescription("NEW STORY").assertIsDisplayed()
         compose.onNodeWithTag("day-2024-02-25").assertIsDisplayed()
         compose.onNodeWithTag("day-2024-02-29").assertIsSelected()
+    }
+
+    @Test
+    fun calendarShowsOnlySelectedDaysNotesAndKeepsHomeDate() {
+        val strings = L10n(AppLanguage.Russian.localizedContext(context).resources)
+        val app = AppStore(RepositoryFactory(db), UserDefaultsManager(prefs)) { strings }
+        val day = LocalDate.of(2024, 2, 14)
+        val note = Note(date = day.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant(),
+            text = "Встреча", friends = emptyList())
+        runBlocking {
+            app.send(AppAction.AddNewNote(note)).join()
+            app.send(AppAction.SelectedDate(day.minusDays(1))).join()
+        }
+        val calendar = CalendarScreenStore(app)
+        compose.setContent {
+            ProvideLanguage(AppLanguage.Russian) {
+                OurStoryTheme(themes.currentTheme) { CalendarScreen(calendar) }
+            }
+        }
+        compose.onNodeWithText(strings.daysAndStories(1, 1)).assertIsDisplayed()
+        val empty = compose.onNodeWithTag("calendarDay-2024-02-12")
+        empty.performClick().assertIsSelected()
+        compose.onNodeWithTag("calendarPanel").assertDoesNotExist()
+        val active = compose.onNodeWithTag("calendarDay-$day")
+        active.performClick()
+        compose.onNodeWithTag("note-${note.id}").assertIsDisplayed()
+        compose.onNodeWithContentDescription(strings.close).performClick()
+        compose.onNodeWithTag("calendarPanel").assertDoesNotExist()
+        active.assertIsNotSelected()
+        assertEquals(day.minusDays(1), app.selectedDate)
+        compose.onNodeWithTag("calendarMonths").performTouchInput { swipeDown() }
+        compose.runOnIdle { assertEquals(7, calendar.state.count) }
     }
 }

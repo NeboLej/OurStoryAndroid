@@ -32,7 +32,7 @@ import com.nebo.ourstory.Services.LocalColors
 import com.nebo.ourstory.Services.LocalL10n
 
 @Composable
-fun HomeScreenToolbar(hasMemories: Boolean = false, onFriends: () -> Unit, onNewNote: () -> Unit) {
+fun HomeScreenToolbar(hasMemories: Boolean = false, onFriends: () -> Unit, onCalendar: () -> Unit, onNewNote: () -> Unit) {
     val strings = LocalL10n.current
     val colors = LocalColors.current
     val dark = colors.backgroundFill.luminance() < 0.5f
@@ -65,7 +65,7 @@ fun HomeScreenToolbar(hasMemories: Boolean = false, onFriends: () -> Unit, onNew
                         drawPath(shoulders, ink, style = Stroke(1.25f))
                     }
                 }
-                MenuItem(strings.calendar) { ink ->
+                MenuItem(strings.calendar, onClick = onCalendar) { ink ->
                     calendarIcon(ink)
                 }
                 MenuItem(strings.memories, accent = hasMemories) { ink ->
