@@ -36,6 +36,7 @@ class HomeScreenStore(appStore: AppStoreProtocol) : BaseStore(appStore) {
                 appStore.send(AppAction.SelectedDate(date))
             }
             HomeScreenAction.CreateNewNote -> appStore.appCoordinator.toNote()
+            HomeScreenAction.ToSearch -> appStore.appCoordinator.toSearch()
             HomeScreenAction.ToCalendar -> appStore.appCoordinator.toCalendar()
             HomeScreenAction.ToFriendsList -> appStore.appCoordinator.toFriends()
             HomeScreenAction.ToSettings -> appStore.appCoordinator.toSettings()

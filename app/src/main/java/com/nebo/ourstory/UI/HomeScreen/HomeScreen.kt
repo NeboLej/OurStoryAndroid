@@ -120,6 +120,7 @@ fun HomeScreen(store: HomeScreenStore) {
         if (picking) {
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing.union(WindowInsets(bottom = 16.dp))))
         } else HomeScreenToolbar(
+            onSearch = { store.send(HomeScreenAction.ToSearch) },
             onCalendar = { store.send(HomeScreenAction.ToCalendar) },
             onFriends = { store.send(HomeScreenAction.ToFriendsList) },
             onNewNote = { store.send(HomeScreenAction.CreateNewNote) }

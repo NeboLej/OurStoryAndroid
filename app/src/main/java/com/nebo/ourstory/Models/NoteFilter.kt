@@ -25,6 +25,7 @@ sealed interface NoteFilter {
                 notes.filter { it.id in ids }
             }
             is Ranked -> {
+                if (noteIDs.isEmpty()) return emptyList()
                 val byID = notes.asReversed().associateBy { it.id }
                 return noteIDs.mapNotNull(byID::get)
             }

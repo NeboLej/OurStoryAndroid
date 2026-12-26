@@ -14,6 +14,10 @@ import com.nebo.ourstory.Repositories.RepositoryFactoryProtocol
 import com.nebo.ourstory.Repositories.SupportEvent
 import com.nebo.ourstory.Repositories.UserDefaultsManager
 import com.nebo.ourstory.Resources.Localization.L10n
+import com.nebo.ourstory.Repositories.Room.BackupContents
+import com.nebo.ourstory.Repositories.Room.BackupConflictPolicy
+import com.nebo.ourstory.Services.BackupService
+import java.io.File
 import java.time.Instant
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
@@ -35,6 +39,8 @@ interface AppStoreProtocol {
     val currentNotes: List<Note>
     val isLoaded: Boolean
     val storageError: Exception?
+    fun backups(directory: File): BackupService
+    suspend fun restoreBackup(contents: BackupContents, policy: BackupConflictPolicy?)
     fun notes(filter: NoteFilter): List<Note>
     fun send(action: AppAction): Job
 }
@@ -69,6 +75,20 @@ class AppStore(
 
     init {
         send(AppAction.LoadData)
+    }
+
+    override fun backups(directory: File) = repositoryFactory.backups(directory)
+
+    override suspend fun restoreBackup(contents: BackupContents, policy: BackupConflictPolicy?) {
+        writes.withLock {
+            data = withContext(Dispatchers.IO) {
+                repositoryFactory.transaction {
+                    repositoryFactory.restore(contents, policy)
+                    Data(friendsRepository.getAllFriends(), noteRepository.getAllNotes())
+                }
+            }
+            storageError = null
+        }
     }
 
     override fun notes(filter: NoteFilter): List<Note> = when (filter) {

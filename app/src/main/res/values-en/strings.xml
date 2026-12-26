@@ -61,6 +61,7 @@
     <string name="edit_action">"Edit"</string>
     <string name="tag_friend_action">"Tag friend"</string>
     <string name="delete_action">"Delete"</string>
+    <string name="clear_search">"Clear search"</string>
     <string name="search_stories">"Search stories"</string>
     <string name="friends_title">"FRIENDS"</string>
     <string name="friends_count">"%1$d of %2$d"</string>
@@ -168,6 +169,8 @@
         <item>"The story is yet to come ✨"</item>
         <item>"Let the future have a little hint."</item>
     </string-array>
+    <string name="help_next">"NEXT"</string>
+    <string name="help_done">"GOT IT"</string>
     <string name="help_exchange_title">"Story Exchange"</string>
     <string name="help_add_friend_title">"Adding a Friend"</string>
     <string name="help_exchange_block1">"**Meet your friend**\nTo share stories you need to *physically* be near your friend.\n\nDon't worry if you couldn't share a story right after writing it. Stories love being remembered a bit later"</string>
@@ -232,6 +235,8 @@
     <string name="backup_empty">"No backups yet"</string>
     <string name="backup_stories">"Number of stories"</string>
     <string name="backup_friends">"Number of friends"</string>
+    <string name="backup_share">"Share"</string>
+    <string name="backup_failed">"Unable to complete the backup operation. Check file access and available storage."</string>
     <string name="backup_download">"Download"</string>
     <string name="backup_restore">"Restore"</string>
     <string name="restore_conflicts">"Matching records found"</string>

@@ -61,6 +61,7 @@
     <string name="edit_action">"Editar"</string>
     <string name="tag_friend_action">"Etiquetar amigo"</string>
     <string name="delete_action">"Eliminar"</string>
+    <string name="clear_search">"Borrar búsqueda"</string>
     <string name="search_stories">"Buscar historias"</string>
     <string name="friends_title">"AMIGOS"</string>
     <string name="friends_count">"%1$d de %2$d"</string>
@@ -168,6 +169,8 @@
         <item>"La historia está por llegar ✨"</item>
         <item>"Dale al futuro una pequeña pista."</item>
     </string-array>
+    <string name="help_next">"SIGUIENTE"</string>
+    <string name="help_done">"ENTENDIDO"</string>
     <string name="help_exchange_title">"Intercambio de historias"</string>
     <string name="help_add_friend_title">"Añadir un amigo"</string>
     <string name="help_exchange_block1">"**Queda con tu amigo**\nPara compartir historias tienes que estar *físicamente* cerca de tu amigo.\n\nNo te preocupes si no pudiste compartir una historia justo después de escribirla. A las historias les encanta que las recuerden un poco más tarde"</string>
@@ -232,6 +235,8 @@
     <string name="backup_empty">"Aún no hay copias"</string>
     <string name="backup_stories">"Número de historias"</string>
     <string name="backup_friends">"Número de amigos"</string>
+    <string name="backup_share">"Compartir"</string>
+    <string name="backup_failed">"No se pudo completar la operación. Comprueba el acceso al archivo y el espacio disponible."</string>
     <string name="backup_download">"Descargar"</string>
     <string name="backup_restore">"Restaurar"</string>
     <string name="restore_conflicts">"Se encontraron registros coincidentes"</string>

@@ -19,6 +19,8 @@ class SettingScreenStore(appStore: AppStoreProtocol) : BaseStore(appStore) {
     fun send(action: SettingScreenAction) {
         if (saving) return
         when (action) {
+            ToHelpListScreen -> appStore.appCoordinator.toHelpListScreen()
+            ToCloudBackups -> appStore.appCoordinator.toCloudBackups()
             ToNotificationSettings -> appStore.appCoordinator.toNotificationSettings()
             ToEditProfile -> draft = appStore.user
             is SetName -> draft = draft?.copy(name = limitName(action.name))

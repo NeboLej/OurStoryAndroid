@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import com.nebo.ourstory.Models.User
 import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.UI.ScreenType
+import com.nebo.ourstory.UI.HelpScreen.HelpType
 import java.util.UUID
 
 class AppCoordinator {
@@ -17,12 +18,28 @@ class AppCoordinator {
 
     var showNotificationPrompt by mutableStateOf(false)
 
+    fun toHelpListScreen() {
+        if (currentScreen == ScreenType.Setting) path.add(ScreenType.HelpList)
+    }
+
+    fun toHelp(type: HelpType) {
+        if (currentScreen == ScreenType.HelpList) path.add(ScreenType.Help(type))
+    }
+
+    fun toCloudBackups() {
+        if (currentScreen == ScreenType.Setting) path.add(ScreenType.Backups)
+    }
+
     fun toNotificationSettings() {
         if (currentScreen == ScreenType.Setting) path.add(ScreenType.Notifications)
     }
 
     fun toSettings() {
         if (currentScreen == ScreenType.Home) path.add(ScreenType.Setting)
+    }
+
+    fun toSearch() {
+        if (currentScreen == ScreenType.Home) path.add(ScreenType.Search)
     }
 
     fun toCalendar() {

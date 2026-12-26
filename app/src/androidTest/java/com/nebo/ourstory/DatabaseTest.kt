@@ -8,6 +8,11 @@ import com.nebo.ourstory.Repositories.Room.Models.FriendModelRoom
 import com.nebo.ourstory.Repositories.Room.Models.NoteFriend
 import com.nebo.ourstory.Repositories.Room.Models.NoteModelRoom
 import com.nebo.ourstory.Repositories.Room.Models.UserModelRoom
+import com.nebo.ourstory.Services.BackupService
+import com.nebo.ourstory.Services.BackupDetails
+import com.nebo.ourstory.Repositories.Room.BackupConflictPolicy
+import com.nebo.ourstory.Repositories.Room.BackupConflicts
+import java.io.ByteArrayOutputStream
 import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
@@ -20,6 +25,8 @@ class DatabaseTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val name = "test-${UUID.randomUUID()}.sqlite"
     private lateinit var db: DatabaseManager
+    private val directory = context.cacheDir.resolve(name)
+    private val backups get() = BackupService(db, directory)
     private val dao get() = db.stories()
     private val sql get() = db.openHelper.writableDatabase
     private val date = Instant.parse("2024-03-01T00:30:00.123Z")
@@ -39,6 +46,7 @@ class DatabaseTest {
     fun close() {
         db.close()
         context.deleteDatabase(name)
+        directory.deleteRecursively()
     }
 
     private fun scalar(query: String) = sql.query(query).use {
@@ -183,5 +191,78 @@ class DatabaseTest {
             assertEquals(2, it.version)
             assertEquals(1L, it.compileStatement("SELECT COUNT(*) FROM noteFriend").use { s -> s.simpleQueryForLong() })
         }
+    }
+
+    @Test fun backupRoundTripAndConflictPolicies() = runBlocking {
+        seed()
+        dao.saveFriend(author.copy(isHidden = true))
+        val added = note.copy(id = UUID.randomUUID())
+        dao.saveNote(added, listOf(sent.copy(noteID = added.id, isSent = false)))
+        val backup = backups.create()
+        assertEquals(BackupDetails(2, 2), backups.details(backup))
+        val bytes = ByteArrayOutputStream()
+        backups.export(backup) { bytes }
+        val imported = backups.importBackup("copy.ourstory") { bytes.toByteArray().inputStream() }
+        val contents = backups.read(imported)
+        assertEquals(backups.read(backup), contents)
+        dao.deleteNote(added.id)
+        dao.saveNote(note.copy(text = "Local"), listOf(NoteFriend(note.id, author.id)))
+        try {
+            dao.restore(contents, null)
+            fail("Expected conflict")
+        } catch (_: BackupConflicts) {
+            assertEquals("Local", dao.getAllNotes().single().note.text)
+        }
+        dao.restore(contents, BackupConflictPolicy.Skip)
+        val skipped = dao.getAllNotes().associateBy { it.note.id }
+        assertEquals(author.id, skipped.getValue(note.id).links.single().link.friendID)
+        assertFalse(skipped.getValue(added.id).links.single().link.isSent)
+        dao.restore(contents, BackupConflictPolicy.Replace)
+        val restored = dao.getAllNotes().single { it.note.id == note.id }
+        assertEquals(note.text, restored.note.text)
+        assertEquals(tag.id, restored.links.single().link.friendID)
+        assertTrue(restored.links.single().link.isSent)
+        assertTrue(restored.owner!!.friend.isHidden)
+        assertEquals(user.id, restored.owner?.user?.id)
+        assertEquals(date, restored.owner?.friend?.lastSyncDate)
+        val key = "${note.id}_${author.id}".uppercase()
+        assertEquals(1, scalar("SELECT COUNT(*) FROM deletedRecord WHERE recordType='CD_NoteFriend' AND recordID='$key'"))
+        assertEquals(1, scalar("SELECT COUNT(*) FROM deletedRecord"))
+        checkIntegrity()
+    }
+
+    @Test fun failedRestoreRollsBackAllTablesAndDeletionJournal() = runBlocking {
+        seed()
+        val contents = backups.read(backups.create())
+        dao.saveUser(user.copy(name = "Local user"))
+        dao.saveFriend(author.copy(name = "Local author"))
+        dao.saveNote(note.copy(text = "Local"), emptyList())
+        sql.execSQL("CREATE TRIGGER reject_tag BEFORE INSERT ON noteFriend BEGIN SELECT RAISE(ABORT, 'rejected'); END")
+        rejects { dao.restore(contents, BackupConflictPolicy.Replace) }
+        val current = dao.getAllNotes().single()
+        assertEquals("Local", current.note.text)
+        assertEquals("Local user", current.owner?.user?.name)
+        assertEquals("Local author", current.owner?.friend?.name)
+        assertTrue(current.links.isEmpty())
+        assertEquals(1, scalar("SELECT COUNT(*) FROM deletedRecord"))
+    }
+
+    @Test fun automaticBackupIntervalRetentionAndInvalidFile() = runBlocking {
+        seed()
+        backups.createIfNeeded()
+        backups.createIfNeeded()
+        val first = backups.list().single()
+        assertTrue(first.file.setLastModified(System.currentTimeMillis() - 49L * 3600000))
+        backups.createIfNeeded()
+        assertEquals(2, backups.list().size)
+        repeat(9) { backups.create() }
+        val before = backups.list()
+        assertEquals(10, before.size)
+        assertFalse(first.file.exists())
+        val result = runCatching { backups.importBackup("broken.ourstory") { ByteArray(150).inputStream() } }
+        assertTrue(result.isFailure)
+        assertEquals(before, backups.list())
+        assertEquals(note.id, dao.getAllNotes().single().note.id)
+        checkIntegrity()
     }
 }

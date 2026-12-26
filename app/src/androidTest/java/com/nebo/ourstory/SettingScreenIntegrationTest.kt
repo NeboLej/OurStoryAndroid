@@ -5,6 +5,12 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nebo.ourstory.App.AppStore
+import com.nebo.ourstory.App.AppAction
+import com.nebo.ourstory.Models.Note
+import com.nebo.ourstory.UI.SettingScreen.CloudBackupScreen
+import com.nebo.ourstory.UI.SettingScreen.CloudBackupScreenStore
+import java.time.Instant
+import kotlinx.coroutines.runBlocking
 import com.nebo.ourstory.Repositories.RepositoryFactory
 import com.nebo.ourstory.Repositories.Room.Base.DatabaseManager
 import com.nebo.ourstory.Repositories.UserDefaultsManager
@@ -48,6 +54,7 @@ class SettingScreenIntegrationTest {
         db.close()
         context.deleteDatabase(key)
         context.deleteSharedPreferences(key)
+        context.cacheDir.resolve(key).deleteRecursively()
     }
 
     @Test fun cancelDiscardsDraftAndSaveKeepsIdentityAndStories() {
@@ -73,6 +80,43 @@ class SettingScreenIntegrationTest {
         assertEquals(ids, app.allNotes.map { it.id })
     }
 
+    @Test fun cancelKeepsLocalChangesAndReplaceRefreshesTheApp() {
+        val profile = defaults.editUser("Анна", "FF7A00")
+        val app = AppStore(RepositoryFactory(db), defaults) { ru }
+        val note = Note(date = Instant.now(), text = "В копии", friends = emptyList())
+        val service = app.backups(context.cacheDir.resolve(key))
+        val backup = runBlocking {
+            app.send(AppAction.AddNewNote(note)).join()
+            val snapshot = service.create()
+            app.send(AppAction.EditNote(note.copy(text = "На устройстве"))).join()
+            snapshot
+        }
+        val store = CloudBackupScreenStore(app, service, context.contentResolver)
+        compose.setContent {
+            ProvideLanguage(AppLanguage.Russian) {
+                OurStoryTheme(AppTheme.Dark) { CloudBackupScreen(store) }
+            }
+        }
+        fun ready() = compose.waitUntil(5000) { !store.state.busy }
+        fun text(id: UUID) = app.allNotes.single { it.id == id }.text
+        ready()
+        compose.onNodeWithTag("backup-${backup.file.name}").performScrollTo().performClick()
+        ready()
+        val restore = compose.onNodeWithText(ru.backupRestore)
+        restore.performScrollTo().performClick()
+        ready()
+        compose.onNodeWithText(ru.cancel).performClick()
+        assertEquals("На устройстве", text(note.id))
+        restore.performScrollTo().performClick()
+        ready()
+        compose.onNodeWithText(ru.restoreReplace).performClick()
+        ready()
+        compose.onNodeWithText(ru.restoreComplete).assertIsDisplayed()
+        assertEquals(note.text, text(note.id))
+        assertEquals(profile, app.user)
+        assertEquals(profile, defaults.getCurrentUser())
+    }
+
     @Test fun notificationsOpenWithDailyReminderOff() {
         start()
         compose.onNodeWithText(ru.notifications).performScrollTo().performClick()
@@ -84,11 +128,29 @@ class SettingScreenIntegrationTest {
         compose.onNodeWithText(ru.edit).assertIsDisplayed()
     }
 
+    @Test fun bothGuidesIncludeAllStepsAndReturnToTheList() {
+        start()
+        compose.onNodeWithText(ru.help).performScrollTo().performClick()
+        fun guide(title: String, first: String, second: String, third: String) {
+            compose.onNodeWithText(title).performScrollTo().performClick()
+            compose.onNodeWithTag("help-$first").assertIsDisplayed()
+            compose.onNodeWithText(ru.helpNext).performClick()
+            compose.onNodeWithTag("help-$second").assertIsDisplayed()
+            compose.onNodeWithText(ru.helpNext).performClick()
+            compose.onNodeWithTag("help-$third").assertIsDisplayed()
+            compose.onNodeWithText(ru.helpDone).performClick()
+            compose.onNodeWithText(title).assertHasClickAction()
+        }
+        guide(ru.helpAddFriendTitle, "storytellers", "add_remote", "add_nearby")
+        guide(ru.helpExchangeTitle, "approach", "press", "exchange")
+        compose.onNodeWithContentDescription(ru.back).performClick()
+        compose.onNodeWithText(ru.edit).assertIsDisplayed()
+    }
+
     @Test fun preferencesChangeImmediatelyAndPersist() {
         start()
-        listOf(ru.cloudAndBackups, ru.help).forEach {
-            compose.onNodeWithText(it).performScrollTo().assertIsNotEnabled().assertHasNoClickAction()
-        }
+        compose.onNodeWithText(ru.help).performScrollTo().assertHasClickAction()
+        compose.onNodeWithText(ru.backupsTitle).performScrollTo().assertHasClickAction()
         compose.onNodeWithText(ru.languageLabel).performScrollTo().performClick()
         compose.onNodeWithText("English").performScrollTo().performClick()
         val en = L10n(AppLanguage.English.localizedContext(context).resources)

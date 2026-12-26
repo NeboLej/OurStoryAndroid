@@ -1,6 +1,12 @@
 package com.nebo.ourstory
 
 import android.os.Bundle
+import android.util.Log
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.CancellationException
+import com.nebo.ourstory.Services.BackupService
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -43,6 +49,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            if (appStore.isLoaded) LaunchedEffect(appStore) {
+                val backups = appStore.backups(filesDir.resolve(BackupService.DIRECTORY))
+                lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                    try {
+                        backups.createIfNeeded()
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        Log.w("OurStory", "Automatic backup failed", error)
+                    }
+                }
+            }
             val theme = themeManager.currentTheme
             val dark = theme.isDark(isSystemInDarkTheme())
             ProvideLanguage(localeManager.currentLanguage) {

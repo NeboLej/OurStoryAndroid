@@ -20,6 +20,33 @@ enum class NoteWrite { Insert, Update, Upsert }
 
 @Dao
 abstract class StoryDao {
+    @Query("SELECT id FROM user")
+    protected abstract suspend fun userIDs(): List<UUID>
+
+    @Query("SELECT id FROM friend")
+    protected abstract suspend fun friendIDs(): List<UUID>
+
+    @Query("SELECT id FROM note")
+    protected abstract suspend fun noteIDs(): List<UUID>
+
+    @Transaction
+    open suspend fun restore(contents: BackupContents, policy: BackupConflictPolicy?) {
+        val plan = contents.resolve(userIDs().toHashSet(), friendIDs().toHashSet(), noteIDs().toHashSet(), policy)
+        val now = Instant.now()
+        for (user in plan.users) {
+            saveUser(user.copy(updatedDate = now))
+            clearDeletion("CD_User", user.id.key())
+        }
+        for (friend in plan.friends) {
+            saveFriend(friend.copy(updatedDate = now))
+            clearDeletion("CD_Friend", friend.id.key())
+        }
+        val tags = plan.links.groupBy { it.noteID }
+        for (note in plan.notes) {
+            saveNote(note.copy(updatedDate = now), tags[note.id].orEmpty().map { it.copy(updatedDate = now) })
+        }
+    }
+
     @Query("SELECT * FROM user")
     abstract suspend fun getAllUsers(): List<UserModelRoom>
 

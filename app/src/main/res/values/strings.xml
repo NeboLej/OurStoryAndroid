@@ -64,6 +64,7 @@
     <string name="edit_action">"Редактировать"</string>
     <string name="tag_friend_action">"Отметить друга"</string>
     <string name="delete_action">"Удалить"</string>
+    <string name="clear_search">"Очистить поиск"</string>
     <string name="search_stories">"Поиск историй"</string>
     <string name="friends_title">"ДРУЗЬЯ"</string>
     <string name="friends_count">"%1$d из %2$d"</string>
@@ -174,6 +175,8 @@
         <item>"История ещё впереди ✨"</item>
         <item>"Пусть у будущего будет маленькая подсказка."</item>
     </string-array>
+    <string name="help_next">"ДАЛЕЕ"</string>
+    <string name="help_done">"ПОНЯТНО"</string>
     <string name="help_exchange_title">"Обмен историями"</string>
     <string name="help_add_friend_title">"Добавление друга"</string>
     <string name="help_exchange_block1">"**Встретьтесь с другом**\nЧтобы рассказать истории нужно *физически* быть рядом с вашим другом.\n\nНе переживайте, что не смогли передать историю сразу как только написали ее. Истории любят когда их вспоминают немного позже"</string>
@@ -238,6 +241,8 @@
     <string name="backup_empty">"Пока нет резервных копий"</string>
     <string name="backup_stories">"Количество историй"</string>
     <string name="backup_friends">"Количество друзей"</string>
+    <string name="backup_share">"Поделиться"</string>
+    <string name="backup_failed">"Не удалось выполнить операцию с резервной копией. Проверьте доступ к файлу и свободное место."</string>
     <string name="backup_download">"Скачать"</string>
     <string name="backup_restore">"Развернуть"</string>
     <string name="restore_conflicts">"Найдены совпадающие записи"</string>

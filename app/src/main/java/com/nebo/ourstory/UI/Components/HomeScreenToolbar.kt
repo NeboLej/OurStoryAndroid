@@ -20,6 +20,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -32,7 +33,13 @@ import com.nebo.ourstory.Services.LocalColors
 import com.nebo.ourstory.Services.LocalL10n
 
 @Composable
-fun HomeScreenToolbar(hasMemories: Boolean = false, onFriends: () -> Unit, onCalendar: () -> Unit, onNewNote: () -> Unit) {
+fun HomeScreenToolbar(
+    hasMemories: Boolean = false,
+    onFriends: () -> Unit,
+    onCalendar: () -> Unit,
+    onSearch: () -> Unit,
+    onNewNote: () -> Unit
+) {
     val strings = LocalL10n.current
     val colors = LocalColors.current
     val dark = colors.backgroundFill.luminance() < 0.5f
@@ -73,7 +80,7 @@ fun HomeScreenToolbar(hasMemories: Boolean = false, onFriends: () -> Unit, onCal
                     sparkle(ink, 3.2f, 5f, 3f)
                     sparkle(ink, 7.5f, 1.8f, 1.7f)
                 }
-                MenuItem(strings.search) { ink ->
+                MenuItem(strings.search, onClick = onSearch) { ink ->
                     drawCircle(ink, 4.85f, Offset(6.7f, 6.7f), style = Stroke(1.6f))
                     drawLine(ink, Offset(10.3f, 10.3f), Offset(14.4f, 14.4f), 1.8f, StrokeCap.Round)
                 }
@@ -94,11 +101,11 @@ fun HomeScreenToolbar(hasMemories: Boolean = false, onFriends: () -> Unit, onCal
     }
 }
 
-internal fun Modifier.glass(fill: Color): Modifier {
+internal fun Modifier.glass(fill: Color, shape: Shape = CircleShape): Modifier {
     val edge = Brush.verticalGradient(listOf(
         Color.White.copy(alpha = 0.55f), Color.Transparent, Color.Black.copy(alpha = 0.22f)
     ))
-    return shadow(3.dp, CircleShape).clip(CircleShape).background(fill).border(0.75.dp, edge, CircleShape)
+    return shadow(3.dp, shape).clip(shape).background(fill).border(0.75.dp, edge, shape)
 }
 
 @Composable

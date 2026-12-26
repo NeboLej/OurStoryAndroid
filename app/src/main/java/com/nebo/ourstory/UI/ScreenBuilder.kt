@@ -24,8 +24,11 @@ import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.Models.NoteFilter
 import com.nebo.ourstory.UI.CalendarScreen.CalendarScreen
 import com.nebo.ourstory.UI.SettingScreen.*
+import com.nebo.ourstory.UI.HelpScreen.*
+import com.nebo.ourstory.UI.SearchScreen.*
 import com.nebo.ourstory.UI.SettingScreen.NotificationScreen.*
 import com.nebo.ourstory.Services.NotificationService
+import com.nebo.ourstory.Services.BackupService
 import androidx.compose.ui.platform.LocalContext
 import com.nebo.ourstory.UI.CalendarScreen.CalendarScreenStore
 import com.nebo.ourstory.UI.FriendListScreen.*
@@ -52,8 +55,12 @@ sealed interface ScreenType {
     data object Onboarding : ScreenType
     data object LoadError : ScreenType
     class Editor(val note: Note?) : ScreenType
+    data object HelpList : ScreenType
+    data class Help(val type: HelpType) : ScreenType
+    data object Backups : ScreenType
     data object Notifications : ScreenType
     data object Setting : ScreenType
+    data object Search : ScreenType
     data object Calendar : ScreenType
     data object Friends : ScreenType
     data class FriendProfile(val id: UUID) : ScreenType
@@ -102,11 +109,21 @@ fun ScreenBuilder(
                 val owner = rememberViewModelStoreOwner()
                 NoteScreen(viewModel(viewModelStoreOwner = owner) { NoteScreenStore(appStore, destination.note) })
             }
+            ScreenType.HelpList -> HelpListScreen(coordinator::toHelp, coordinator::back)
+            is ScreenType.Help -> HelpScreen(destination.type, coordinator::back)
+            ScreenType.Backups -> {
+                val owner = rememberViewModelStoreOwner()
+                CloudBackupScreen(viewModel(viewModelStoreOwner = owner) {
+                    CloudBackupScreenStore(appStore, appStore.backups(context.filesDir.resolve(BackupService.DIRECTORY)),
+                        context.contentResolver)
+                })
+            }
             ScreenType.Notifications -> NotificationScreen(notifications)
             ScreenType.Setting -> {
                 val owner = rememberViewModelStoreOwner()
                 SettingScreen(viewModel(viewModelStoreOwner = owner) { SettingScreenStore(appStore) }, themes, locales)
             }
+            ScreenType.Search -> SearchScreen(viewModel { SearchScreenStore(appStore) })
             ScreenType.Calendar -> CalendarScreen(viewModel { CalendarScreenStore(appStore) })
             ScreenType.Friends -> FriendListScreen(viewModel { FriendListScreenStore(appStore) })
             is ScreenType.FriendProfile -> {

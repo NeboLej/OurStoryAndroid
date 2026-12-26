@@ -90,8 +90,8 @@ fun SettingScreen(store: SettingScreenStore, themes: ThemeManager, locales: Loca
                 }
                 Picker(themeOpen) { ThemePicker(themes) }
                 SettingRow(Glyph.Bell, strings.notifications) { store.send(ToNotificationSettings) }
-                SettingRow(Glyph.Cloud, strings.cloudAndBackups)
-                SettingRow(Glyph.Help, strings.help)
+                SettingRow(Glyph.Drive, strings.backupsTitle) { store.send(ToCloudBackups) }
+                SettingRow(Glyph.Help, strings.help) { store.send(ToHelpListScreen) }
                 Spacer(Modifier.weight(1f))
                 if (version != null) Text(version, Modifier.padding(vertical = 16.dp),
                     style = Font.myRegular(12), color = ink.copy(alpha = 0.5f))
@@ -169,7 +169,9 @@ internal enum class Glyph(val path: String) {
     Brush("M8 14 Q9 10 20 2 Q22 1 22 4 Q16 14 11 16 M8 14 C2 14 6 19 2 21 Q11 23 11 16 Z"),
     Pencil("M3 17 L3 21 L7 21 L21 7 L17 3 Z M14 6 L18 10 M11 21 H22"),
     Bell("M5 10 A7 7 0 0 1 19 10 V13 L21 17 H3 L5 13 Z M10 20 Q12 23 14 20 M12 3 V1"),
-    Cloud("M7 18 H6 A5 5 0 0 1 5 8 A7 7 0 0 1 18 9 A4.5 4.5 0 0 1 18 18 H17 M12 11 V22 M8 18 L12 22 L16 18"),
+    Drive("M2 14 L5 5 H19 L22 14 V19 H2 Z M2 14 H22 M17 16.5 H18"),
+    Bulb("M9 17 C9 14 5 13 5 9 A7 7 0 0 1 19 9 C19 13 15 14 15 17 Z M9 20 H15 M11 22 H13"),
+    Warning("M10 4 Q12 1 14 4 L22 19 Q23 21 20 21 H4 Q1 21 2 19 Z M12 9 V14 M12 17 V17.4"),
     Help("M12 2 A10 10 0 1 1 12 22 A10 10 0 1 1 12 2 M9 9 C9 5 16 5 15 10 Q15 11 12 13 V14 M12 17 V17.4"),
     Chevron("M8 4 L16 12 L8 20"),
     Check("M4 13 L9 18 L20 6"),
