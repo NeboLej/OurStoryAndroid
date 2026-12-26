@@ -98,7 +98,7 @@ class WeekCalendarViewTest {
         compose.onNodeWithContentDescription(strings.friends).performClick()
         compose.onNodeWithText(friend.name).assertIsDisplayed().performClick()
         row.performClick()
-        compose.onNodeWithText(strings.editAction).assertIsNotEnabled()
+        compose.onNodeWithText(strings.editAction).assertIsEnabled()
         compose.onNodeWithText(strings.tagFriendAction).performClick()
         compose.onNodeWithContentDescription(strings.newStory).assertDoesNotExist()
         compose.onNodeWithText(friend.name).assertIsOn().performClick()
@@ -164,7 +164,7 @@ class WeekCalendarViewTest {
         listOf("Друзья", "Календарь", "Моменты", "Поиск").forEach {
             compose.onNodeWithText(it).assertIsDisplayed().assertIsNotEnabled().assertHasNoClickAction()
         }
-        compose.onNodeWithContentDescription("НОВАЯ ИСТОРИЯ").assertIsDisplayed().assertHasNoClickAction()
+        compose.onNodeWithContentDescription("НОВАЯ ИСТОРИЯ").assertIsDisplayed().assertHasClickAction()
         compose.onNodeWithTag("day-2027-01-01").assertIsSelected()
         val pager = compose.onNodeWithTag("weekPager")
         pager.performTouchInput { swipeLeft() }

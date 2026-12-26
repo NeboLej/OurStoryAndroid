@@ -19,6 +19,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
+import com.nebo.ourstory.Models.Note
+import com.nebo.ourstory.UI.NoteScreen.NoteScreen
+import com.nebo.ourstory.UI.NoteScreen.NoteScreenStore
 import com.nebo.ourstory.App.AppAction
 import com.nebo.ourstory.App.AppStoreProtocol
 import com.nebo.ourstory.R
@@ -35,6 +39,7 @@ sealed interface ScreenType {
     data object Launch : ScreenType
     data object Onboarding : ScreenType
     data object LoadError : ScreenType
+    class Editor(val note: Note?) : ScreenType
     data object Home : ScreenType
 }
 
@@ -69,6 +74,10 @@ fun ScreenBuilder(
                 TextButton(onClick = { appStore.send(AppAction.LoadData) }) {
                     Text(LocalL10n.current.cloudSyncRetry)
                 }
+            }
+            is ScreenType.Editor -> {
+                val owner = rememberViewModelStoreOwner()
+                NoteScreen(viewModel(viewModelStoreOwner = owner) { NoteScreenStore(appStore, destination.note) })
             }
             ScreenType.Home -> HomeScreen(viewModel { HomeScreenStore(appStore) }, themes, locales)
         }

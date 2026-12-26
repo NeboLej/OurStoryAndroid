@@ -30,6 +30,7 @@
     <string name="save">"СОХРАНИТЬ"</string>
     <string name="cancel">"ОТМЕНА"</string>
     <string name="edit">"ИЗМЕНИТЬ"</string>
+    <string name="back">Назад</string>
     <string name="close">"ЗАКРЫТЬ"</string>
     <string name="continue_action">"ПРОДОЛЖИТЬ"</string>
     <string name="name_label">"ИМЯ"</string>
@@ -249,4 +250,5 @@
     <string name="days_and_stories">%1$s · %2$s</string>
     <string name="local_load_error">Не удалось загрузить истории.</string>
     <string name="profile_save_error">Не удалось сохранить профиль. Попробуйте ещё раз.</string>
+    <string name="note_save_error">Не удалось сохранить историю. Попробуйте ещё раз.</string>
 </resources>

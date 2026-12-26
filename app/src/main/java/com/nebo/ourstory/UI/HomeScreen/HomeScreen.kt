@@ -125,14 +125,18 @@ fun HomeScreen(store: HomeScreenStore, themes: ThemeManager, locales: LocaleMana
                             Modifier.padding(start = 12.dp, top = 16.dp, bottom = 20.dp),
                             style = Font.myItalic(14), color = colors.textMulticolor.copy(alpha = 0.6f))
                         NoteListContent(listStore, isShowDate = false,
-                            filter = NoteFilter.ByDate(BaseDate(page.selectedDate)))
+                            filter = NoteFilter.ByDate(BaseDate(page.selectedDate)),
+                            onEdit = { note ->
+                                listStore.send(NoteListScreenAction.Dismiss)
+                                store.send(HomeScreenAction.ToNote(note))
+                            })
                     }
                 }
             }
         }
         if (picking) {
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing.union(WindowInsets(bottom = 16.dp))))
-        } else HomeScreenToolbar()
+        } else HomeScreenToolbar { store.send(HomeScreenAction.ToNote()) }
     }
 }
 

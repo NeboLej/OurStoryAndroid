@@ -25,6 +25,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 interface AppStoreProtocol {
+    val userDefaultsManager: UserDefaultsManager
     val appCoordinator: AppCoordinator
     val selectedDate: LocalDate
     val user: User
@@ -40,7 +41,7 @@ interface AppStoreProtocol {
 
 class AppStore(
     private val repositoryFactory: RepositoryFactoryProtocol,
-    private val userDefaultsManager: UserDefaultsManager,
+    override val userDefaultsManager: UserDefaultsManager,
     private val strings: () -> L10n
 ) : ViewModel(), AppStoreProtocol {
     override val appCoordinator = AppCoordinator()
@@ -92,8 +93,8 @@ class AppStore(
                         user = userDefaultsManager.getCurrentUser()
                         createWelcomeMessageIfNeeded()
                     }
-                    is AppAction.AddNewNote -> noteRepository.addNote(action.note)
-                    is AppAction.EditNote -> noteRepository.updateNote(action.note)
+                    // Commit the editor write and reload together so a failed refresh can be retried.
+                    is AppAction.AddNewNote, is AppAction.EditNote -> Unit
                     is AppAction.ToggleNoteFriend -> {
                         // Resolve IDs inside the write lock so rapid taps build on the last committed edit.
                         val note = allNotes.firstOrNull { it.id == action.noteID && it.owner == null }
@@ -114,6 +115,8 @@ class AppStore(
                 }
                 data = withContext(Dispatchers.IO) {
                     repositoryFactory.transaction {
+                        if (action is AppAction.AddNewNote) noteRepository.addNote(action.note)
+                        if (action is AppAction.EditNote) noteRepository.updateNote(action.note)
                         Data(friendsRepository.getAllFriends(), noteRepository.getAllNotes())
                     }
                 }

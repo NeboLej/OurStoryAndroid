@@ -1,6 +1,7 @@
 package com.nebo.ourstory.UI.Components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -31,7 +32,7 @@ import com.nebo.ourstory.Services.LocalColors
 import com.nebo.ourstory.Services.LocalL10n
 
 @Composable
-fun HomeScreenToolbar(hasMemories: Boolean = false) {
+fun HomeScreenToolbar(hasMemories: Boolean = false, onNewNote: () -> Unit) {
     val strings = LocalL10n.current
     val colors = LocalColors.current
     val dark = colors.backgroundFill.luminance() < 0.5f
@@ -65,11 +66,7 @@ fun HomeScreenToolbar(hasMemories: Boolean = false) {
                     }
                 }
                 MenuItem(strings.calendar) { ink ->
-                    drawRoundRect(ink, Offset(1.3f, 2f), Size(13.4f, 12f), CornerRadius(1.5f), Stroke(1.4f))
-                    drawRect(ink, Offset(1f, 2f), Size(14f, 2.6f))
-                    for (x in 0..2) for (y in 0..2) {
-                        drawCircle(ink, 0.6f, Offset(5f + 3f * x, 7f + 2.4f * y))
-                    }
+                    calendarIcon(ink)
                 }
                 MenuItem(strings.memories, accent = hasMemories) { ink ->
                     sparkle(ink, 10f, 10f, 5.8f)
@@ -85,9 +82,7 @@ fun HomeScreenToolbar(hasMemories: Boolean = false) {
         Box(
             Modifier.size(64.dp).glass(colors.myPrimaryColor).semantics {
                 contentDescription = strings.newStory
-                role = Role.Button
-                disabled()
-            },
+            }.clickable(role = Role.Button, onClick = onNewNote),
             contentAlignment = Alignment.Center
         ) {
             Canvas(Modifier.size(20.dp)) {
@@ -99,7 +94,7 @@ fun HomeScreenToolbar(hasMemories: Boolean = false) {
     }
 }
 
-private fun Modifier.glass(fill: Color): Modifier {
+internal fun Modifier.glass(fill: Color): Modifier {
     val edge = Brush.verticalGradient(listOf(
         Color.White.copy(alpha = 0.55f), Color.Transparent, Color.Black.copy(alpha = 0.22f)
     ))
@@ -136,4 +131,12 @@ private fun DrawScope.sparkle(color: Color, x: Float, y: Float, radius: Float) {
         quadraticTo(x, y, x, y - radius)
     }
     drawPath(path, color)
+}
+
+internal fun DrawScope.calendarIcon(ink: Color) {
+    drawRoundRect(ink, Offset(1.3f, 2f), Size(13.4f, 12f), CornerRadius(1.5f), Stroke(1.4f))
+    drawRect(ink, Offset(1f, 2f), Size(14f, 2.6f))
+    for (x in 0..2) for (y in 0..2) {
+        drawCircle(ink, 0.6f, Offset(5f + 3f * x, 7f + 2.4f * y))
+    }
 }

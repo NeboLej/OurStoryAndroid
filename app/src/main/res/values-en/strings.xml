@@ -27,6 +27,7 @@
     <string name="save">"SAVE"</string>
     <string name="cancel">"CANCEL"</string>
     <string name="edit">"EDIT"</string>
+    <string name="back">Back</string>
     <string name="close">"CLOSE"</string>
     <string name="continue_action">"CONTINUE"</string>
     <string name="name_label">"NAME"</string>
@@ -243,4 +244,5 @@
     <string name="days_and_stories">%1$s · %2$s</string>
     <string name="local_load_error">Could not load stories.</string>
     <string name="profile_save_error">Could not save your profile. Please try again.</string>
+    <string name="note_save_error">Couldn’t save the story. Please try again.</string>
 </resources>

@@ -12,6 +12,7 @@ class L10n(private val resources: Resources) {
     val save get() = resources.getString(R.string.save)
     val cancel get() = resources.getString(R.string.cancel)
     val edit get() = resources.getString(R.string.edit)
+    val back get() = resources.getString(R.string.back)
     val close get() = resources.getString(R.string.close)
     val continueAction get() = resources.getString(R.string.continue_action)
     val nameLabel get() = resources.getString(R.string.name_label)
