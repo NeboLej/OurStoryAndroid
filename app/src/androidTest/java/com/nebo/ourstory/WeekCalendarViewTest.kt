@@ -54,7 +54,7 @@ class WeekCalendarViewTest {
         }
         compose.setContent {
             ProvideLanguage(locales.currentLanguage) {
-                OurStoryTheme(themes.currentTheme) { HomeScreen(home, themes, locales) }
+                OurStoryTheme(themes.currentTheme) { HomeScreen(home) }
             }
         }
         val body = compose.onNodeWithTag("dayContent")
@@ -92,7 +92,7 @@ class WeekCalendarViewTest {
         }
         compose.setContent {
             ProvideLanguage(locales.currentLanguage) {
-                OurStoryTheme(themes.currentTheme) { HomeScreen(home, themes, locales) }
+                OurStoryTheme(themes.currentTheme) { HomeScreen(home) }
             }
         }
         val row = compose.onNodeWithTag("note-${note.id}")
@@ -128,7 +128,7 @@ class WeekCalendarViewTest {
         runBlocking { app.send(AppAction.SelectedDate(day)).join() }
         compose.setContent {
             ProvideLanguage(locales.currentLanguage) {
-                OurStoryTheme(themes.currentTheme) { HomeScreen(home, themes, locales) }
+                OurStoryTheme(themes.currentTheme) { HomeScreen(home) }
             }
         }
         compose.onNodeWithText("03").assertIsDisplayed()
@@ -158,7 +158,7 @@ class WeekCalendarViewTest {
         runBlocking { app.send(AppAction.SelectedDate(initial)).join() }
         compose.setContent {
             ProvideLanguage(locales.currentLanguage) {
-                OurStoryTheme(themes.currentTheme) { HomeScreen(home, themes, locales) }
+                OurStoryTheme(themes.currentTheme) { HomeScreen(home) }
             }
         }
         compose.onNodeWithText("Декабрь 2026").assertIsDisplayed()
@@ -182,7 +182,11 @@ class WeekCalendarViewTest {
         runBlocking { app.send(AppAction.SelectedDate(LocalDate.of(2024, 2, 29))).join() }
         compose.onNodeWithTag("day-2024-02-29").assertIsSelected().assertIsDisplayed()
         compose.onNodeWithContentDescription("Настройки").performClick()
-        compose.onNodeWithText("English").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(com.nebo.ourstory.UI.ScreenType.Setting, app.appCoordinator.currentScreen)
+            app.appCoordinator.back()
+            locales.currentLanguage = AppLanguage.English
+        }
         compose.onNodeWithText("February 2024").assertIsDisplayed()
         compose.onNodeWithText("Memories").assertIsDisplayed()
         compose.onNodeWithContentDescription("NEW STORY").assertIsDisplayed()

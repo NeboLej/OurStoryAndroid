@@ -31,10 +31,10 @@ import com.nebo.ourstory.Services.LocalColors
 import com.nebo.ourstory.Services.LocalL10n
 
 @Composable
-internal fun FriendFormTitle(title: String) {
+internal fun FriendFormTitle(title: String, size: Int = 22) {
     val ink = LocalColors.current.textMulticolor
     Column {
-        Text(title, style = Font.mySemiBold(22), letterSpacing = 2.sp, color = ink)
+        Text(title, style = Font.mySemiBold(size), letterSpacing = 2.sp, color = ink)
         HorizontalDivider(Modifier.padding(top = 8.dp), thickness = 3.dp, color = ink)
         HorizontalDivider(Modifier.padding(top = 4.dp), thickness = 0.5.dp, color = ink)
     }
@@ -42,23 +42,31 @@ internal fun FriendFormTitle(title: String) {
 
 @Composable
 internal fun FriendForm(title: String, name: String, color: String, onName: (String) -> Unit, onColor: (String) -> Unit) {
+    ProfileForm(title, name, color, onName, onColor, personal = false)
+}
+
+@Composable
+internal fun ProfileForm(
+    title: String, name: String, color: String, onName: (String) -> Unit, onColor: (String) -> Unit,
+    personal: Boolean
+) {
     val strings = LocalL10n.current
     val colors = LocalColors.current
     val ink = colors.textMulticolor
     val focus = LocalFocusManager.current
     Column(Modifier.fillMaxWidth()) {
-        FriendFormTitle(title)
-        Text(strings.usernameLabel, Modifier.padding(top = 32.dp), style = Font.myMedium(12),
+        FriendFormTitle(title, if (personal) 25 else 22)
+        Text(if (personal) strings.nameLabel else strings.usernameLabel, Modifier.padding(top = if (personal) 40.dp else 32.dp), style = Font.myMedium(12),
             letterSpacing = 3.sp, color = ink)
         BasicTextField(
-            name, onName, Modifier.fillMaxWidth().padding(top = 12.dp).testTag("friendName"),
+            name, onName, Modifier.fillMaxWidth().padding(top = 12.dp).testTag(if (personal) "profileName" else "friendName"),
             singleLine = true, textStyle = Font.myItalic(20).copy(color = ink),
             cursorBrush = SolidColor(ink),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focus.clearFocus() })
         ) { field ->
             Box(Modifier.padding(vertical = 8.dp)) {
-                if (name.isEmpty()) Text(strings.enterNameShortPlaceholder,
+                if (name.isEmpty()) Text(if (personal) strings.enterNamePlaceholder else strings.enterNameShortPlaceholder,
                     style = Font.myItalic(20), color = colors.placeholder)
                 field()
             }

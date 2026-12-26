@@ -12,14 +12,12 @@ import com.nebo.ourstory.Models.NoteFilter
 import com.nebo.ourstory.UI.NoteListScreen.NoteListScreenStore
 
 class HomeScreenStore(appStore: AppStoreProtocol) : BaseStore(appStore) {
-    private var settingsVisible by mutableStateOf(false)
     private var swipeTarget by mutableStateOf<LocalDate?>(null)
     private var swipeDays by mutableIntStateOf(0)
     val state get() = HomeScreenState(
         selectedDate = appStore.selectedDate,
         swipeDays = if (swipeTarget == appStore.selectedDate) swipeDays else 0,
-        showEmptyDay = appStore.isLoaded && appStore.currentNotes.isEmpty(),
-        settingsVisible = settingsVisible
+        showEmptyDay = appStore.isLoaded && appStore.currentNotes.isEmpty()
     )
 
     fun createNoteListStore(filter: NoteFilter) = NoteListScreenStore(appStore, filter)
@@ -40,8 +38,7 @@ class HomeScreenStore(appStore: AppStoreProtocol) : BaseStore(appStore) {
             HomeScreenAction.CreateNewNote -> appStore.appCoordinator.toNote()
             HomeScreenAction.ToCalendar -> appStore.appCoordinator.toCalendar()
             HomeScreenAction.ToFriendsList -> appStore.appCoordinator.toFriends()
-            HomeScreenAction.ToSettings -> settingsVisible = true
-            HomeScreenAction.DismissSettings -> settingsVisible = false
+            HomeScreenAction.ToSettings -> appStore.appCoordinator.toSettings()
         }
     }
 }

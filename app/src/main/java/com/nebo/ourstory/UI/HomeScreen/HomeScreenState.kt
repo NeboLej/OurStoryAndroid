@@ -5,6 +5,5 @@ import java.time.LocalDate
 data class HomeScreenState(
     val selectedDate: LocalDate,
     val swipeDays: Int,
-    val showEmptyDay: Boolean,
-    val settingsVisible: Boolean
+    val showEmptyDay: Boolean
 )

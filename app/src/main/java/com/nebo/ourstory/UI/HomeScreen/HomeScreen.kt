@@ -13,12 +13,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,13 +40,9 @@ import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.nebo.ourstory.R
 import com.nebo.ourstory.Resources.Font.Font
-import com.nebo.ourstory.Services.AppLanguage
-import com.nebo.ourstory.Services.AppTheme
 import com.nebo.ourstory.Services.LocalColors
 import com.nebo.ourstory.Services.LocalL10n
-import com.nebo.ourstory.Services.LocaleManager
 import com.nebo.ourstory.Services.TextFactory
-import com.nebo.ourstory.Services.ThemeManager
 import com.nebo.ourstory.UI.Components.HomeScreenToolbar
 import com.nebo.ourstory.UI.Components.WeekCalendar.WeekCalendarView
 import com.nebo.ourstory.UI.Components.WeekCalendar.rememberToday
@@ -58,7 +50,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun HomeScreen(store: HomeScreenStore, themes: ThemeManager, locales: LocaleManager) {
+fun HomeScreen(store: HomeScreenStore) {
     val state = store.state
     val filter = NoteFilter.ByDate(BaseDate(state.selectedDate))
     val listStore = viewModel<NoteListScreenStore>(key = "homeNotes") { store.createNoteListStore(filter) }
@@ -80,22 +72,17 @@ fun HomeScreen(store: HomeScreenStore, themes: ThemeManager, locales: LocaleMana
                 today = today,
                 onSelect = { store.send(HomeScreenAction.SelectDate(it)) }
             ) {
-                Box {
-                    IconButton(onClick = { store.send(HomeScreenAction.ToSettings) }) {
-                        Icon(
-                            painterResource(R.drawable.ic_settings),
-                            contentDescription = LocalL10n.current.settings,
-                            tint = colors.myPrimatyMulticolor
-                        )
-                    }
-                    HeaderSettings(state.settingsVisible, themes, locales) {
-                        store.send(HomeScreenAction.DismissSettings)
-                    }
+                IconButton(onClick = { store.send(HomeScreenAction.ToSettings) }) {
+                    Icon(
+                        painterResource(R.drawable.ic_settings),
+                        contentDescription = LocalL10n.current.settings,
+                        tint = colors.myPrimatyMulticolor
+                    )
                 }
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth().testTag("dayContent")
-            .stringSwipe(enabled = !picking && !state.settingsVisible) {
+            .stringSwipe(enabled = !picking) {
                 store.send(HomeScreenAction.SwipeDate(it))
             }) {
             AnimatedContent(
@@ -168,38 +155,5 @@ private fun EmptyDay(date: LocalDate, caption: String) {
             caption, style = Font.myRegular(16), textAlign = TextAlign.Center,
             color = colors.textMulticolor.copy(alpha = 0.6f)
         )
-    }
-}
-
-@Composable
-private fun HeaderSettings(
-    expanded: Boolean,
-    themes: ThemeManager,
-    locales: LocaleManager,
-    dismiss: () -> Unit
-) {
-    val strings = LocalL10n.current
-    DropdownMenu(
-        expanded = expanded,
-        onDismissRequest = dismiss,
-        containerColor = LocalColors.current.backgroundFill
-    ) {
-        Text(strings.theme, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = Font.mySemiBold(16))
-        AppTheme.entries.forEach { theme ->
-            DropdownMenuItem(
-                text = { Text(theme.title(strings)) },
-                leadingIcon = { RadioButton(selected = theme == themes.currentTheme, onClick = null) },
-                onClick = { dismiss(); themes.currentTheme = theme }
-            )
-        }
-        HorizontalDivider()
-        Text(strings.languageLabel, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = Font.mySemiBold(16))
-        AppLanguage.entries.forEach { language ->
-            DropdownMenuItem(
-                text = { Text(language.title) },
-                leadingIcon = { RadioButton(selected = language == locales.currentLanguage, onClick = null) },
-                onClick = { dismiss(); locales.currentLanguage = language }
-            )
-        }
     }
 }

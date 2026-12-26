@@ -9,5 +9,4 @@ sealed interface HomeScreenAction {
     data object ToCalendar : HomeScreenAction
     data object ToFriendsList : HomeScreenAction
     data object ToSettings : HomeScreenAction
-    data object DismissSettings : HomeScreenAction
 }

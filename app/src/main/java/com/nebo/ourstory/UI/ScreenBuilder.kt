@@ -23,6 +23,7 @@ import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.Models.NoteFilter
 import com.nebo.ourstory.UI.CalendarScreen.CalendarScreen
+import com.nebo.ourstory.UI.SettingScreen.*
 import com.nebo.ourstory.UI.CalendarScreen.CalendarScreenStore
 import com.nebo.ourstory.UI.FriendListScreen.*
 import com.nebo.ourstory.UI.FriendScreen.*
@@ -48,6 +49,7 @@ sealed interface ScreenType {
     data object Onboarding : ScreenType
     data object LoadError : ScreenType
     class Editor(val note: Note?) : ScreenType
+    data object Setting : ScreenType
     data object Calendar : ScreenType
     data object Friends : ScreenType
     data class FriendProfile(val id: UUID) : ScreenType
@@ -91,6 +93,10 @@ fun ScreenBuilder(
                 val owner = rememberViewModelStoreOwner()
                 NoteScreen(viewModel(viewModelStoreOwner = owner) { NoteScreenStore(appStore, destination.note) })
             }
+            ScreenType.Setting -> {
+                val owner = rememberViewModelStoreOwner()
+                SettingScreen(viewModel(viewModelStoreOwner = owner) { SettingScreenStore(appStore) }, themes, locales)
+            }
             ScreenType.Calendar -> CalendarScreen(viewModel { CalendarScreenStore(appStore) })
             ScreenType.Friends -> FriendListScreen(viewModel { FriendListScreenStore(appStore) })
             is ScreenType.FriendProfile -> {
@@ -107,7 +113,7 @@ fun ScreenBuilder(
                     NoteListScreenStore(appStore, filter)
                 }, coordinator::back)
             }
-            ScreenType.Home -> HomeScreen(viewModel { HomeScreenStore(appStore) }, themes, locales)
+            ScreenType.Home -> HomeScreen(viewModel { HomeScreenStore(appStore) })
         }
     }
     if (coordinator.creatingFriend) {
