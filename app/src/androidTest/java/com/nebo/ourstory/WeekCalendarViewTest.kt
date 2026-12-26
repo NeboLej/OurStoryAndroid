@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nebo.ourstory.App.AppAction
 import com.nebo.ourstory.App.AppStore
+import com.nebo.ourstory.Models.Friend
 import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.Repositories.RepositoryFactory
 import com.nebo.ourstory.Repositories.Room.Base.DatabaseManager
@@ -37,6 +38,82 @@ class WeekCalendarViewTest {
         db.close()
         context.deleteDatabase(key)
         context.deleteSharedPreferences(key)
+    }
+
+    @Test
+    fun bodySwipeChangesOneDayAcrossWeeksWhileVerticalScrollKeepsTheDay() {
+        val app = AppStore(RepositoryFactory(db), UserDefaultsManager(prefs)) { L10n(context.resources) }
+        val home = HomeScreenStore(app)
+        val sunday = LocalDate.of(2027, 1, 3)
+        val note = Note(date = sunday.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant(),
+            text = "История\n".repeat(90), friends = emptyList())
+        runBlocking {
+            app.send(AppAction.AddNewNote(note)).join()
+            app.send(AppAction.SelectedDate(sunday)).join()
+        }
+        compose.setContent {
+            ProvideLanguage(locales.currentLanguage) {
+                OurStoryTheme(themes.currentTheme) { HomeScreen(home, themes, locales) }
+            }
+        }
+        val body = compose.onNodeWithTag("dayContent")
+        val row = compose.onNodeWithTag("note-${note.id}")
+        val top = row.getUnclippedBoundsInRoot().top
+        body.performTouchInput { swipeUp() }
+        org.junit.Assert.assertTrue(row.getUnclippedBoundsInRoot().top < top)
+        assertEquals(sunday, app.selectedDate)
+        body.performTouchInput { swipe(center.copy(x = width * 0.75f), center.copy(x = width * 0.25f)) }
+        compose.onNodeWithTag("day-2027-01-04").assertIsSelected().assertIsDisplayed()
+        compose.onNodeWithTag("emptyDay").assertIsDisplayed()
+        val area = body.fetchSemanticsNode().boundsInRoot
+        val empty = compose.onNodeWithTag("emptyDay").fetchSemanticsNode().boundsInRoot
+        assertEquals(area.center.y, empty.center.y, 1f)
+        assertEquals(area.center.x, empty.center.x, 1f)
+        body.performTouchInput { swipe(center.copy(x = width * 0.25f), center.copy(x = width * 0.75f)) }
+        compose.onNodeWithTag("day-2027-01-03").assertIsSelected().assertIsDisplayed()
+        row.assertIsDisplayed()
+        compose.onNodeWithText("Удалить").assertDoesNotExist()
+    }
+
+    @Test
+    fun noteMenuAndFriendPickerFollowTheSelectedDay() {
+        val strings = L10n(AppLanguage.Russian.localizedContext(context).resources)
+        val app = AppStore(RepositoryFactory(db), UserDefaultsManager(prefs)) { strings }
+        val home = HomeScreenStore(app)
+        val day = LocalDate.of(2028, 3, 1)
+        val friend = Friend(name = "Лена", color = "3563FF")
+        val note = Note(date = day.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant(),
+            text = "Встреча", friends = listOf(friend))
+        runBlocking {
+            app.send(AppAction.AddNewFriend(friend)).join()
+            app.send(AppAction.AddNewNote(note)).join()
+            app.send(AppAction.SelectedDate(day)).join()
+        }
+        compose.setContent {
+            ProvideLanguage(locales.currentLanguage) {
+                OurStoryTheme(themes.currentTheme) { HomeScreen(home, themes, locales) }
+            }
+        }
+        val row = compose.onNodeWithTag("note-${note.id}")
+        compose.onNodeWithContentDescription(strings.friends).performClick()
+        compose.onNodeWithText(friend.name).assertIsDisplayed().performClick()
+        row.performClick()
+        compose.onNodeWithText(strings.editAction).assertIsNotEnabled()
+        compose.onNodeWithText(strings.tagFriendAction).performClick()
+        compose.onNodeWithContentDescription(strings.newStory).assertDoesNotExist()
+        compose.onNodeWithText(friend.name).assertIsOn().performClick()
+        compose.waitUntil(5000) { app.currentNotes.singleOrNull()?.friends?.isEmpty() == true }
+        compose.onNodeWithText(friend.name).assertIsOff()
+        compose.onNodeWithContentDescription(strings.close).performClick()
+        compose.onNodeWithText(strings.deleteAction).assertIsDisplayed()
+        compose.onNodeWithTag("day-${day.plusDays(1)}").performClick()
+        compose.onNodeWithTag("emptyDay").assertIsDisplayed()
+        compose.onNodeWithTag("day-$day").performClick()
+        compose.onNodeWithText(strings.deleteAction).assertDoesNotExist()
+        row.performClick()
+        compose.onNodeWithText(strings.deleteAction).performClick()
+        compose.waitUntil(5000) { app.currentNotes.isEmpty() }
+        compose.onNodeWithTag("emptyDay").assertIsDisplayed()
     }
 
     @Test

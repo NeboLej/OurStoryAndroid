@@ -78,6 +78,26 @@ class OnboardingTest {
         save.assertIsEnabled().performScrollTo().performClick()
         compose.waitUntil(10_000) { store.appCoordinator.fullScreenCover == null }
         compose.onNodeWithTag("day-${store.selectedDate}").assertIsSelected()
+        val welcome = store.currentNotes.single()
+        val row = compose.onNodeWithTag("note-${welcome.id}")
+        row.assertIsDisplayed()
+        val fullWidth = row.fetchSemanticsNode().boundsInRoot.width
+        row.performClick()
+        compose.onNodeWithText("Удалить").assertIsDisplayed()
+        compose.onNodeWithText("Отметить друга").assertDoesNotExist()
+        compose.onNodeWithText("Редактировать").assertDoesNotExist()
+        val narrowWidth = row.fetchSemanticsNode().boundsInRoot.width
+        compose.mainClock.autoAdvance = false
+        try {
+            row.performClick()
+            compose.mainClock.advanceTimeBy(170)
+            val halfway = row.fetchSemanticsNode().boundsInRoot.width
+            assertTrue(halfway > narrowWidth && halfway < fullWidth)
+        } finally {
+            compose.mainClock.autoAdvance = true
+        }
+        compose.onNodeWithText("Удалить").assertDoesNotExist()
+        assertEquals(fullWidth, row.fetchSemanticsNode().boundsInRoot.width, 1f)
         val user = defaults.getCurrentUser()
         assertEquals("Лена", user.name)
         assertEquals(6, user.color.length)

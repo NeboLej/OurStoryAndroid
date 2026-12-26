@@ -1,6 +1,7 @@
 package com.nebo.ourstory
 
 import com.nebo.ourstory.UI.Components.WeekCalendar.WeekCalendar
+import com.nebo.ourstory.UI.Components.StringSwipe.StringSwipe
 import java.time.LocalDate
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -10,6 +11,34 @@ class WeekCalendarTest {
     private val ru = WeekCalendar(Locale.forLanguageTag("ru"))
     private val en = WeekCalendar(Locale.ENGLISH)
     private val es = WeekCalendar(Locale.forLanguageTag("es"))
+
+    @Test
+    fun swipesRespectBothSystemEdgesAndThreeButtonNavigation() {
+        assertEquals(false, StringSwipe.canStart(23f, 400, 24, 32))
+        assertEquals(true, StringSwipe.canStart(24f, 400, 24, 32))
+        assertEquals(true, StringSwipe.canStart(367f, 400, 24, 32))
+        assertEquals(false, StringSwipe.canStart(368f, 400, 24, 32))
+        assertEquals(true, StringSwipe.canStart(0f, 400, 0, 0))
+    }
+
+    @Test
+    fun swipeDistanceAndFlickThresholdsMatchSwift() {
+        assertEquals(1, StringSwipe.dayOffset(-80f, 0f))
+        assertEquals(-1, StringSwipe.dayOffset(80f, 0f))
+        assertEquals(0, StringSwipe.dayOffset(-79f, -499f))
+        assertEquals(0, StringSwipe.dayOffset(19f, 900f))
+        assertEquals(0, StringSwipe.dayOffset(20f, -700f))
+        assertEquals(-1, StringSwipe.dayOffset(20f, 500f))
+        assertEquals(1, StringSwipe.dayOffset(-20f, -500f))
+    }
+
+    @Test
+    fun stringBendIsSymmetricAndLimited() {
+        assertEquals(0f, StringSwipe.bend(0f), 0.001f)
+        assertEquals(37.927f, StringSwipe.bend(120f), 0.001f)
+        assertEquals(StringSwipe.bend(120f), StringSwipe.bend(-120f), 0.001f)
+        assertEquals(60f, StringSwipe.bend(2000f), 0.001f)
+    }
 
     @Test
     fun firstDayAndSymbolsMatchSwift() {

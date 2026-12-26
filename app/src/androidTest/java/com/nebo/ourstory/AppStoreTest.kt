@@ -57,6 +57,29 @@ class AppStoreTest {
     }
 
     @Test
+    fun rapidTagChangesUseLatestLinksAndResetSentStatus() = runBlocking {
+        val store = store()
+        val second = Friend(name = "Leo", color = "3563FF")
+        val third = Friend(name = "Sam", color = "FF7A00")
+        listOf(friend, second, third).forEach { store.send(AppAction.AddNewFriend(it)).join() }
+        store.send(AppAction.AddNewNote(note)).join()
+        store.send(AppAction.MarkNotesSynced(listOf(note.id), friend.id)).join()
+        assertTrue(store.allNotes.single().isSynced(friend))
+        store.send(AppAction.ToggleNoteFriend(note.id, second.id))
+        store.send(AppAction.ToggleNoteFriend(note.id, third.id)).join()
+        val stored = factory.noteRepository.getAllNotes().single()
+        assertEquals(setOf(friend.id, second.id, third.id), stored.friends.map { it.id }.toSet())
+        assertTrue(stored.syncedFriendIDs.isEmpty())
+        store.send(AppAction.ToggleNoteFriend(note.id, second.id)).join()
+        assertEquals(setOf(friend.id, third.id), store.allNotes.single().friends.map { it.id }.toSet())
+        val received = Note(date = date, text = "От друга", owner = friend, friends = emptyList())
+        store.send(AppAction.AddNewNote(received)).join()
+        store.send(AppAction.ToggleNoteFriend(received.id, second.id)).join()
+        assertTrue(store.allNotes.single { it.id == received.id }.friends.isEmpty())
+        assertNull(store.storageError)
+    }
+
+    @Test
     fun selectingDateUpdatesStore() = runBlocking {
         val store = store()
         store.send(AppAction.AddNewFriend(friend))

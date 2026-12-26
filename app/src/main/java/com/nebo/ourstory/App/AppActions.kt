@@ -10,6 +10,7 @@ sealed interface AppAction {
     data class EditProfile(val name: String, val color: String) : AppAction
     data class AddNewNote(val note: Note) : AppAction
     data class EditNote(val note: Note) : AppAction
+    data class ToggleNoteFriend(val noteID: UUID, val friendID: UUID) : AppAction
     data class DeleteNote(val note: Note) : AppAction
     data class MarkNotesSynced(val noteIDs: List<UUID>, val friendID: UUID) : AppAction
     data class AddNewFriend(val friend: Friend) : AppAction

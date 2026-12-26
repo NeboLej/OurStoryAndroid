@@ -1,6 +1,11 @@
 package com.nebo.ourstory.UI.HomeScreen
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.Crossfade
+import com.nebo.ourstory.UI.Components.StringSwipe.stringSwipe
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -17,6 +22,13 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nebo.ourstory.Models.BaseDate
+import com.nebo.ourstory.Models.NoteFilter
+import com.nebo.ourstory.UI.NoteListScreen.NoteListScreenAction
+import com.nebo.ourstory.UI.NoteListScreen.NoteListScreenStore
+import com.nebo.ourstory.UI.Components.NoteListContent
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +60,10 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun HomeScreen(store: HomeScreenStore, themes: ThemeManager, locales: LocaleManager) {
     val state = store.state
+    val filter = NoteFilter.ByDate(BaseDate(state.selectedDate))
+    val listStore = viewModel<NoteListScreenStore>(key = "homeNotes") { store.createNoteListStore(filter) }
+    LaunchedEffect(filter) { listStore.send(NoteListScreenAction.UpdateFilter(filter)) }
+    val picking = listStore.filter == filter && listStore.friendsNote != null
     val today = rememberToday()
     val strings = LocalL10n.current
     val textFactory = remember(strings, today) { TextFactory(strings, today) }
@@ -78,14 +94,45 @@ fun HomeScreen(store: HomeScreenStore, themes: ThemeManager, locales: LocaleMana
                 }
             }
         }
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            androidx.compose.animation.AnimatedVisibility(
-                visible = state.showEmptyDay, enter = fadeIn(tween(150)), exit = fadeOut(tween(150))
-            ) {
-                EmptyDay(state.selectedDate, textFactory.getEmptyDayText(state.selectedDate))
+        Box(Modifier.weight(1f).fillMaxWidth().testTag("dayContent")
+            .stringSwipe(enabled = !picking && !state.settingsVisible) {
+                store.send(HomeScreenAction.SwipeDate(it))
+            }) {
+            AnimatedContent(
+                targetState = state,
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+                contentKey = { if (it.showEmptyDay) null else it.selectedDate },
+                label = "Day",
+                transitionSpec = {
+                    val days = if (initialState.selectedDate == targetState.selectedDate) 0 else targetState.swipeDays
+                    if (days == 0) fadeIn(tween(150)) togetherWith fadeOut(tween(150))
+                    else (slideInHorizontally(tween(300)) { it * days } + fadeIn(tween(250))) togetherWith
+                        (slideOutHorizontally(tween(300)) { -it * days } + fadeOut(tween(250)))
+                }
+            ) { page ->
+                if (page.showEmptyDay) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        EmptyDay(page.selectedDate, textFactory.getEmptyDayText(page.selectedDate))
+                    }
+                } else {
+                    val locale = LocalConfiguration.current.locales[0]
+                    val format = remember(locale) { DateTimeFormatter.ofPattern("d MMMM / EEEE", locale) }
+                    Column(Modifier.fillMaxSize().windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+                    )) {
+                        Text(page.selectedDate.format(format),
+                            Modifier.padding(start = 12.dp, top = 16.dp, bottom = 20.dp),
+                            style = Font.myItalic(14), color = colors.textMulticolor.copy(alpha = 0.6f))
+                        NoteListContent(listStore, isShowDate = false,
+                            filter = NoteFilter.ByDate(BaseDate(page.selectedDate)))
+                    }
+                }
             }
         }
-        HomeScreenToolbar()
+        if (picking) {
+            Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing.union(WindowInsets(bottom = 16.dp))))
+        } else HomeScreenToolbar()
     }
 }
 
@@ -97,7 +144,7 @@ private fun EmptyDay(date: LocalDate, caption: String) {
     val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.day_empty))
     Column(
         Modifier.testTag("emptyDay").verticalScroll(rememberScrollState())
-            .padding(horizontal = 42.dp).padding(bottom = 36.dp),
+            .padding(horizontal = 42.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(Modifier.padding(start = 12.dp).size(150.dp), contentAlignment = Alignment.Center) {

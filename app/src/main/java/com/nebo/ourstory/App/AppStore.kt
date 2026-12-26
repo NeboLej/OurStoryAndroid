@@ -94,6 +94,15 @@ class AppStore(
                     }
                     is AppAction.AddNewNote -> noteRepository.addNote(action.note)
                     is AppAction.EditNote -> noteRepository.updateNote(action.note)
+                    is AppAction.ToggleNoteFriend -> {
+                        // Resolve IDs inside the write lock so rapid taps build on the last committed edit.
+                        val note = allNotes.firstOrNull { it.id == action.noteID && it.owner == null }
+                            ?: return@launch
+                        val friend = allFriends.firstOrNull { it.id == action.friendID } ?: return@launch
+                        val remaining = note.friends.filterNot { it.id == friend.id }
+                        val updated = if (remaining.size == note.friends.size) remaining + friend else remaining
+                        noteRepository.updateNote(note.copy(friends = updated))
+                    }
                     is AppAction.DeleteNote -> noteRepository.deleteNote(action.note.id)
                     is AppAction.MarkNotesSynced ->
                         noteRepository.updateSentStatus(action.noteIDs, action.friendID, true)
