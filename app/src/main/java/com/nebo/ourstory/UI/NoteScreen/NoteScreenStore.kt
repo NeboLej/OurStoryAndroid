@@ -25,8 +25,10 @@ class NoteScreenStore(appStore: AppStoreProtocol, note: Note?) : BaseStore(appSt
     private var suggestionJob: Job? = null
     private var closed = false
     private val restoredCount: Int
-    var state by mutableStateOf(blankState())
-        private set
+    private var form by mutableStateOf(blankState())
+    var state: NoteScreenState
+        get() = if (form.allFriends === appStore.allFriends) form else form.copy(allFriends = appStore.allFriends)
+        private set(value) { form = value }
 
     init {
         require(note?.owner == null)
@@ -77,6 +79,10 @@ class NoteScreenStore(appStore: AppStoreProtocol, note: Note?) : BaseStore(appSt
                 return
             }
             SaveNote -> return save()
+            AddNewFriend -> {
+                flushDraft()
+                return appStore.appCoordinator.toNewFriend()
+            }
             Close -> {
                 flushDraft()
                 return dismiss()

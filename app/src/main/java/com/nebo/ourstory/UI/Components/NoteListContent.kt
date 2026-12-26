@@ -49,9 +49,7 @@ fun NoteListContent(
     store: NoteListScreenStore,
     isShowDate: Boolean,
     modifier: Modifier = Modifier,
-    filter: NoteFilter = store.filter,
-    onEdit: ((Note) -> Unit)? = null,
-    onAddFriend: (() -> Unit)? = null
+    filter: NoteFilter = store.filter
 ) {
     // Keep the outgoing day visible until its transition ends, without sharing selection.
     val active = filter == store.filter
@@ -82,7 +80,7 @@ fun NoteListContent(
                     itemsIndexed(group.notes, key = { position, note ->
                         if (filter.preservesOrder) "$index-$position-${note.id}" else note.id
                     }) { _, note ->
-                        NoteRow(note, panelWidth, selection?.takeIf { it.id == note.id }, send, onEdit)
+                        NoteRow(note, panelWidth, selection?.takeIf { it.id == note.id }, send)
                     }
                 }
             }
@@ -108,7 +106,7 @@ fun NoteListContent(
             FriendsListModalView(
                 state.allFriends, current.friends,
                 onSelect = { send(UpdateFriendInNote(it.id)) },
-                onExit = { send(Dismiss) }, onAddFriend = onAddFriend
+                onExit = { send(Dismiss) }, onAddFriend = { send(AddNewFriend) }
             )
         }
     }
@@ -116,8 +114,7 @@ fun NoteListContent(
 
 @Composable
 private fun NoteRow(
-    note: Note, panelWidth: Dp, selection: NoteSelection?, send: (NoteListScreenAction) -> Unit,
-    onEdit: ((Note) -> Unit)?
+    note: Note, panelWidth: Dp, selection: NoteSelection?, send: (NoteListScreenAction) -> Unit
 ) {
     val menu = selection is NoteSelection.Menu
     val friends = selection is NoteSelection.Friends
@@ -193,7 +190,7 @@ private fun NoteRow(
                 .background(Color.Black.copy(alpha = 0.2f)).padding(start = 1.dp)
                 .background(colors.backgroundFill).padding(8.dp)) {
                 if (owner == null) {
-                    MenuAction(MenuIcon.Edit, strings.editAction, onEdit?.let { { it(note) } })
+                    MenuAction(MenuIcon.Edit, strings.editAction) { send(EditNote(note.id)) }
                     MenuAction(MenuIcon.Tag, strings.tagFriendAction) { send(ToggleFriendsList) }
                 }
                 MenuAction(MenuIcon.Delete, strings.deleteAction) { send(DeleteNote(note.id)) }
@@ -217,9 +214,9 @@ private enum class MenuIcon { Edit, Tag, Delete }
 private val timeFormat = DateTimeFormatter.ofPattern("HH:mm")
 
 @Composable
-private fun MenuAction(symbol: MenuIcon, title: String, onClick: (() -> Unit)?) {
+private fun MenuAction(symbol: MenuIcon, title: String, onClick: () -> Unit) {
     val ink = LocalColors.current.textMulticolor
-    Row(Modifier.fillMaxWidth().clickable(enabled = onClick != null, role = Role.Button) { onClick?.invoke() }
+    Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
         .padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.padding(end = 12.dp).size(14.dp)) {
             val color = ink.copy(alpha = 0.6f)
@@ -256,6 +253,6 @@ private fun MenuAction(symbol: MenuIcon, title: String, onClick: (() -> Unit)?) 
                 }
             }
         }
-        Text(title, color = ink.copy(alpha = if (onClick == null) 0.5f else 1f), style = Font.myMedium(13))
+        Text(title, color = ink, style = Font.myMedium(13))
     }
 }

@@ -17,8 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
+import com.nebo.ourstory.UI.Components.BackButton
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -73,18 +72,7 @@ fun NoteScreen(store: NoteScreenStore) {
         .imePadding().padding(horizontal = 12.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 20.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
-                onClick = { send(Close) },
-                enabled = !state.saving,
-                modifier = Modifier.size(48.dp).semantics { contentDescription = strings.back }
-            ) {
-                Canvas(Modifier.size(28.dp)) {
-                    val tip = Offset(size.width * 0.30f, center.y)
-                    val color = if (state.saving) ink.copy(alpha = 0.4f) else ink
-                    drawLine(color, tip, Offset(size.width * 0.67f, size.height * 0.13f), 3.dp.toPx(), StrokeCap.Round)
-                    drawLine(color, tip, Offset(size.width * 0.67f, size.height * 0.87f), 3.dp.toPx(), StrokeCap.Round)
-                }
-            }
+            BackButton(enabled = !state.saving) { send(Close) }
             Column(Modifier.weight(1f).padding(end = 4.dp)) {
                 Text(if (state.isEditing) strings.editStory else strings.newStory,
                     style = Font.mySemiBold(14), letterSpacing = 2.sp, color = ink)
@@ -158,7 +146,7 @@ fun NoteScreen(store: NoteScreenStore) {
                 Box(Modifier.matchParentSize().clickable(indication = null, interactionSource = null) { panel = null })
                 Box(Modifier.align(Alignment.BottomCenter)) {
                     FriendsListModalView(state.allFriends, state.selectedFriends,
-                        onSelect = { send(SelectFriend(it)) }, onExit = { panel = null }, onAddFriend = null)
+                        onSelect = { send(SelectFriend(it)) }, onExit = { panel = null }, onAddFriend = { send(AddNewFriend) })
                 }
             }
         }

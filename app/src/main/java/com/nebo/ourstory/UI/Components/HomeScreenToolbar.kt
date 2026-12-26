@@ -32,7 +32,7 @@ import com.nebo.ourstory.Services.LocalColors
 import com.nebo.ourstory.Services.LocalL10n
 
 @Composable
-fun HomeScreenToolbar(hasMemories: Boolean = false, onNewNote: () -> Unit) {
+fun HomeScreenToolbar(hasMemories: Boolean = false, onFriends: () -> Unit, onNewNote: () -> Unit) {
     val strings = LocalL10n.current
     val colors = LocalColors.current
     val dark = colors.backgroundFill.luminance() < 0.5f
@@ -54,7 +54,7 @@ fun HomeScreenToolbar(hasMemories: Boolean = false, onNewNote: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                MenuItem(strings.friends, wide = true) { ink ->
+                MenuItem(strings.friends, wide = true, onClick = onFriends) { ink ->
                     for (x in listOf(5f, 15f, 25f)) {
                         drawCircle(ink, 2.6f, Offset(x, 4.5f), style = Stroke(1.35f))
                         val shoulders = Path().apply {
@@ -106,12 +106,14 @@ private fun MenuItem(
     title: String,
     wide: Boolean = false,
     accent: Boolean = false,
+    onClick: (() -> Unit)? = null,
     icon: DrawScope.(Color) -> Unit
 ) {
     val colors = LocalColors.current
     val ink = if (accent) colors.myAccentColor2 else colors.textMulticolor
     Column(
-        Modifier.semantics(mergeDescendants = true) { role = Role.Button; disabled() },
+        if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick)
+        else Modifier.semantics(mergeDescendants = true) { role = Role.Button; disabled() },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {

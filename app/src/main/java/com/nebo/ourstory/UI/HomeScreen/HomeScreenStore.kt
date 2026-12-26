@@ -37,7 +37,8 @@ class HomeScreenStore(appStore: AppStoreProtocol) : BaseStore(appStore) {
                 swipeDays = action.days
                 appStore.send(AppAction.SelectedDate(date))
             }
-            is HomeScreenAction.ToNote -> appStore.appCoordinator.toNote(action.note)
+            HomeScreenAction.CreateNewNote -> appStore.appCoordinator.toNote()
+            HomeScreenAction.ToFriendsList -> appStore.appCoordinator.toFriends()
             HomeScreenAction.ToSettings -> settingsVisible = true
             HomeScreenAction.DismissSettings -> settingsVisible = false
         }

@@ -5,6 +5,7 @@ import java.util.UUID
 sealed interface NoteFilter {
     data class ByDate(val date: BaseDate) : NoteFilter
     data class ByFriend(val friendID: UUID) : NoteFilter
+    data class Unsent(val friendID: UUID) : NoteFilter
     data class Every(val noteIDs: List<UUID>) : NoteFilter
     data class Ranked(val noteIDs: List<UUID>) : NoteFilter
 
@@ -15,6 +16,9 @@ sealed interface NoteFilter {
             is ByDate -> notes.filter { it.baseDate == date }
             is ByFriend -> notes.filter { note ->
                 note.owner?.id == friendID || note.friends.any { it.id == friendID }
+            }
+            is Unsent -> notes.filter { note ->
+                note.friends.any { it.id == friendID } && friendID !in note.syncedFriendIDs
             }
             is Every -> {
                 val ids = noteIDs.toHashSet()

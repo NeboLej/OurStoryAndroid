@@ -70,8 +70,8 @@
     <string name="add_friend_short">"Añade un amigo"</string>
     <string name="add_friend_hint1">"Etiquétalos en tus historias, aunque todavía no hayan instalado la app"</string>
     <string name="add_friend_hint2">"Podréis intercambiar recuerdos más tarde, cuando estéis cerca"</string>
-    <string name="delete_friend_alert_title">"¿Quieres eliminar a este amigo y todas las historias recibidas?"</string>
-    <string name="delete_friend_and_stories">"Eliminar amigo y todas las historias"</string>
+    <string name="delete_friend_alert_title">¿Eliminar también sus historias y aquellas en las que es el único amigo etiquetado? Si está etiquetado junto a otros amigos, se conservará la historia y solo se quitará su etiqueta.</string>
+    <string name="delete_friend_and_stories">Eliminar amigo e historias</string>
     <string name="delete_friend_only">"Eliminar amigo"</string>
     <string name="searching_friend">"buscando a %1$s..."</string>
     <string name="friend_nearby">"%1$s está cerca"</string>
@@ -245,4 +245,5 @@
     <string name="local_load_error">No se pudieron cargar las historias.</string>
     <string name="profile_save_error">No se pudo guardar el perfil. Inténtalo de nuevo.</string>
     <string name="note_save_error">No se pudo guardar la historia. Inténtalo de nuevo.</string>
+    <string name="friend_change_error">No se pudo actualizar el perfil. Inténtalo de nuevo.</string>
 </resources>

@@ -161,7 +161,8 @@ class WeekCalendarViewTest {
             }
         }
         compose.onNodeWithText("Декабрь 2026").assertIsDisplayed()
-        listOf("Друзья", "Календарь", "Моменты", "Поиск").forEach {
+        compose.onNodeWithText("Друзья").assertIsDisplayed().assertHasClickAction()
+        listOf("Календарь", "Моменты", "Поиск").forEach {
             compose.onNodeWithText(it).assertIsDisplayed().assertIsNotEnabled().assertHasNoClickAction()
         }
         compose.onNodeWithContentDescription("НОВАЯ ИСТОРИЯ").assertIsDisplayed().assertHasClickAction()

@@ -73,8 +73,8 @@
     <string name="add_friend_short">"Добавь друга"</string>
     <string name="add_friend_hint1">"Упоминай его в своих историях, даже если он ещё не установил приложение"</string>
     <string name="add_friend_hint2">"Вы сможете обменяться воспоминаниями позже, когда будете рядом"</string>
-    <string name="delete_friend_alert_title">"Вы хотите удалить друга и все полученные от него истории?"</string>
-    <string name="delete_friend_and_stories">"Удалить друга и все истории"</string>
+    <string name="delete_friend_alert_title">Удалить также истории друга и те, где отмечен только он? Если вместе с ним отмечены другие друзья, история сохранится. Исчезнет только его отметка.</string>
+    <string name="delete_friend_and_stories">Удалить друга и истории</string>
     <string name="delete_friend_only">"Удалить друга"</string>
     <string name="searching_friend">"ищу %1$s..."</string>
     <string name="friend_nearby">"%1$s рядом"</string>
@@ -251,4 +251,5 @@
     <string name="local_load_error">Не удалось загрузить истории.</string>
     <string name="profile_save_error">Не удалось сохранить профиль. Попробуйте ещё раз.</string>
     <string name="note_save_error">Не удалось сохранить историю. Попробуйте ещё раз.</string>
+    <string name="friend_change_error">Не удалось изменить профиль друга. Попробуйте ещё раз.</string>
 </resources>

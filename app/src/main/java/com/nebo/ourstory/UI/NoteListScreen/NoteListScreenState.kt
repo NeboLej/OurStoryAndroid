@@ -47,6 +47,7 @@ class NoteListScreenState(
                 if (current is NoteSelection.Menu && current.pickingFriends) current.copy(pickingFriends = false)
                 else null
             is NoteListScreenAction.UpdateFriendInNote -> current
+            NoteListScreenAction.AddNewFriend, is NoteListScreenAction.EditNote,
             is NoteListScreenAction.UpdateFilter, is NoteListScreenAction.DeleteNote -> null
         }
     }

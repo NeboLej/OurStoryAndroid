@@ -11,5 +11,6 @@ sealed interface NoteScreenAction {
     data object AcceptSuggestion : NoteScreenAction
     data object ClearDraft : NoteScreenAction
     data object SaveNote : NoteScreenAction
+    data object AddNewFriend : NoteScreenAction
     data object Close : NoteScreenAction
 }

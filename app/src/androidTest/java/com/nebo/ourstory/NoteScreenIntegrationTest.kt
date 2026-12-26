@@ -117,6 +117,26 @@ class NoteScreenIntegrationTest {
         assertEquals(listOf(friend.id), story.friends.map { it.id })
     }
 
+    @Test fun newFriendFromEditorKeepsTextAndCanBeTaggedImmediately() {
+        val app = start()
+        val body = compose.onNodeWithTag("noteText")
+        body.performTextReplacement("Встреча в горах")
+        compose.onNodeWithText(strings.tagFriendAction).performClick()
+        compose.onNodeWithText(strings.newFriend, substring = true).performClick()
+        compose.onNodeWithText(strings.getFriendProfile).assertIsNotEnabled().assertHasNoClickAction()
+        compose.onNodeWithText(strings.createFriendProfile).performClick()
+        compose.onNodeWithTag("friendName").performTextReplacement("Андрей")
+        compose.onNode(hasText(strings.save) and hasAnyAncestor(isDialog())).performClick()
+        compose.waitUntil(5000) { !app.appCoordinator.creatingFriend }
+        body.assertTextContains("Встреча в горах")
+        compose.onNodeWithText(strings.tagFriendAction).performClick()
+        compose.onNodeWithText("Андрей").performClick().assertIsOn()
+        compose.onNodeWithText(strings.tagFriendAction).performClick()
+        compose.onNodeWithTag("saveNote").performClick()
+        compose.waitUntil(5000) { app.appCoordinator.fullScreenCover == null }
+        assertEquals("Андрей", app.currentNotes.single().friends.single().name)
+    }
+
     @Test fun failedWriteKeepsEditorAndDraftUntilRetry() {
         val app = start()
         db.openHelper.writableDatabase.execSQL("""

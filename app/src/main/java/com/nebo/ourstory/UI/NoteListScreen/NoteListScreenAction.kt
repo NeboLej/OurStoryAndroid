@@ -10,5 +10,7 @@ sealed interface NoteListScreenAction {
     data object ToggleFriendsList : NoteListScreenAction
     data object Dismiss : NoteListScreenAction
     data class UpdateFriendInNote(val friendID: UUID) : NoteListScreenAction
+    data object AddNewFriend : NoteListScreenAction
+    data class EditNote(val id: UUID) : NoteListScreenAction
     data class DeleteNote(val id: UUID) : NoteListScreenAction
 }

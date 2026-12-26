@@ -93,30 +93,12 @@ class AppStore(
                         user = userDefaultsManager.getCurrentUser()
                         createWelcomeMessageIfNeeded()
                     }
-                    // Commit the editor write and reload together so a failed refresh can be retried.
-                    is AppAction.AddNewNote, is AppAction.EditNote -> Unit
-                    is AppAction.ToggleNoteFriend -> {
-                        // Resolve IDs inside the write lock so rapid taps build on the last committed edit.
-                        val note = allNotes.firstOrNull { it.id == action.noteID && it.owner == null }
-                            ?: return@launch
-                        val friend = allFriends.firstOrNull { it.id == action.friendID } ?: return@launch
-                        val remaining = note.friends.filterNot { it.id == friend.id }
-                        val updated = if (remaining.size == note.friends.size) remaining + friend else remaining
-                        noteRepository.updateNote(note.copy(friends = updated))
-                    }
-                    is AppAction.DeleteNote -> noteRepository.deleteNote(action.note.id)
-                    is AppAction.MarkNotesSynced ->
-                        noteRepository.updateSentStatus(action.noteIDs, action.friendID, true)
-                    is AppAction.AddNewFriend -> friendsRepository.addNewFriend(action.friend)
-                    is AppAction.EditFriend -> friendsRepository.editFriend(action.friend)
-                    is AppAction.DeleteFriend -> friendsRepository.deleteFriend(action.friend)
-                    is AppAction.DeleteFriendWithNotes -> friendsRepository.deleteFriendWithNotes(action.friend)
-                    is AppAction.HideFriend -> friendsRepository.hideFriend(action.friend)
+                    else -> Unit
                 }
+                // Read back the same transaction so a failed refresh cannot leave a partial edit.
                 data = withContext(Dispatchers.IO) {
                     repositoryFactory.transaction {
-                        if (action is AppAction.AddNewNote) noteRepository.addNote(action.note)
-                        if (action is AppAction.EditNote) noteRepository.updateNote(action.note)
+                        applyDatabaseChange(action)
                         Data(friendsRepository.getAllFriends(), noteRepository.getAllNotes())
                     }
                 }
@@ -129,6 +111,29 @@ class AppStore(
             } catch (error: Exception) {
                 storageError = error
             }
+        }
+    }
+
+    private suspend fun applyDatabaseChange(action: AppAction) {
+        when (action) {
+            is AppAction.SelectedDate, is AppAction.EditProfile, AppAction.LoadData -> Unit
+            is AppAction.AddNewNote -> noteRepository.addNote(action.note)
+            is AppAction.EditNote -> noteRepository.updateNote(action.note)
+            is AppAction.ToggleNoteFriend -> {
+                // Resolve IDs inside the write lock so rapid taps build on the last committed edit.
+                val note = allNotes.firstOrNull { it.id == action.noteID && it.owner == null } ?: return
+                val friend = allFriends.firstOrNull { it.id == action.friendID } ?: return
+                val remaining = note.friends.filterNot { it.id == friend.id }
+                val updated = if (remaining.size == note.friends.size) remaining + friend else remaining
+                noteRepository.updateNote(note.copy(friends = updated))
+            }
+            is AppAction.DeleteNote -> noteRepository.deleteNote(action.note.id)
+            is AppAction.MarkNotesSynced -> noteRepository.updateSentStatus(action.noteIDs, action.friendID, true)
+            is AppAction.AddNewFriend -> friendsRepository.addNewFriend(action.friend)
+            is AppAction.EditFriend -> friendsRepository.editFriend(action.friend)
+            is AppAction.DeleteFriend -> friendsRepository.deleteFriend(action.friend)
+            is AppAction.DeleteFriendWithNotes -> friendsRepository.deleteFriendWithNotes(action.friend)
+            is AppAction.HideFriend -> friendsRepository.hideFriend(action.friend)
         }
     }
 

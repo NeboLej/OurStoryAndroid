@@ -21,6 +21,12 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import com.nebo.ourstory.Models.Note
+import com.nebo.ourstory.Models.NoteFilter
+import com.nebo.ourstory.UI.FriendListScreen.*
+import com.nebo.ourstory.UI.FriendScreen.*
+import com.nebo.ourstory.UI.NewFriendScreen.*
+import com.nebo.ourstory.UI.NoteListScreen.*
+import java.util.UUID
 import com.nebo.ourstory.UI.NoteScreen.NoteScreen
 import com.nebo.ourstory.UI.NoteScreen.NoteScreenStore
 import com.nebo.ourstory.App.AppAction
@@ -40,6 +46,9 @@ sealed interface ScreenType {
     data object Onboarding : ScreenType
     data object LoadError : ScreenType
     class Editor(val note: Note?) : ScreenType
+    data object Friends : ScreenType
+    data class FriendProfile(val id: UUID) : ScreenType
+    data class FriendNotes(val id: UUID, val unsent: Boolean) : ScreenType
     data object Home : ScreenType
 }
 
@@ -79,7 +88,26 @@ fun ScreenBuilder(
                 val owner = rememberViewModelStoreOwner()
                 NoteScreen(viewModel(viewModelStoreOwner = owner) { NoteScreenStore(appStore, destination.note) })
             }
+            ScreenType.Friends -> FriendListScreen(viewModel { FriendListScreenStore(appStore) })
+            is ScreenType.FriendProfile -> {
+                val owner = rememberViewModelStoreOwner()
+                FriendScreen(viewModel(viewModelStoreOwner = owner) { FriendScreenStore(appStore, destination.id) })
+            }
+            is ScreenType.FriendNotes -> {
+                val owner = rememberViewModelStoreOwner()
+                val friend = appStore.allFriends.firstOrNull { it.id == destination.id }
+                val strings = LocalL10n.current
+                val filter = if (destination.unsent) NoteFilter.Unsent(destination.id) else NoteFilter.ByFriend(destination.id)
+                val title = if (destination.unsent) strings.myUntoldStories else strings.ourStoriesWith(friend?.name.orEmpty())
+                NoteListScreen(title, viewModel(viewModelStoreOwner = owner) {
+                    NoteListScreenStore(appStore, filter)
+                }, coordinator::back)
+            }
             ScreenType.Home -> HomeScreen(viewModel { HomeScreenStore(appStore) }, themes, locales)
         }
+    }
+    if (coordinator.creatingFriend) {
+        val owner = rememberViewModelStoreOwner()
+        NewFriendScreen(viewModel(viewModelStoreOwner = owner) { NewFriendScreenStore(appStore) })
     }
 }

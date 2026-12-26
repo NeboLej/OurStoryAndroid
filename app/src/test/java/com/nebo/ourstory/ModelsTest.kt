@@ -45,6 +45,41 @@ class ModelsTest {
     }
 
     @Test
+    fun friendListsDistinguishOwnershipTagsAndPerFriendStatus() {
+        val received = Note(date = date, text = "Ответ", friends = emptyList(), owner = alex)
+        val both = Note(date = date, text = "История", friends = listOf(alex), owner = alex)
+        val notes = listOf(received, note.markedSynced(alex.id), both)
+        assertEquals(notes, NoteFilter.ByFriend(alex.id).select(notes))
+        assertEquals(listOf(both), NoteFilter.Unsent(alex.id).select(notes))
+        assertEquals(listOf(notes[1]), NoteFilter.Unsent(sam.id).select(notes))
+        assertTrue(NoteFilter.Unsent(alex.id).select(listOf(received, note.copy(friends = listOf(sam)))).isEmpty())
+    }
+
+    @Test
+    fun friendRoutesSurviveEditorAndNewFriendModal() {
+        val coordinator = com.nebo.ourstory.App.AppCoordinator()
+        coordinator.toFriends()
+        coordinator.toFriend(alex.id)
+        coordinator.toFriendNotes(alex.id, true)
+        val notes = coordinator.currentScreen
+        coordinator.toNote(note)
+        val editor = coordinator.fullScreenCover
+        assertNotNull(editor)
+        coordinator.toNewFriend()
+        assertTrue(coordinator.creatingFriend)
+        coordinator.dismissNewFriend()
+        assertSame(editor, coordinator.fullScreenCover)
+        coordinator.dismissNote()
+        assertSame(notes, coordinator.currentScreen)
+        coordinator.back()
+        assertEquals(com.nebo.ourstory.UI.ScreenType.FriendProfile(alex.id), coordinator.currentScreen)
+        coordinator.back()
+        assertEquals(com.nebo.ourstory.UI.ScreenType.Friends, coordinator.currentScreen)
+        coordinator.back()
+        assertEquals(com.nebo.ourstory.UI.ScreenType.Home, coordinator.currentScreen)
+    }
+
+    @Test
     fun invalidJoinRowsAreRejected() {
         assertThrows(IllegalArgumentException::class.java) {
             note.copy(friends = listOf(alex, alex.copy(name = "Другое имя")))

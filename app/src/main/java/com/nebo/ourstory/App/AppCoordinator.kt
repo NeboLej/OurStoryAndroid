@@ -1,14 +1,39 @@
 package com.nebo.ourstory.App
 
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.nebo.ourstory.Models.User
 import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.UI.ScreenType
+import java.util.UUID
 
 class AppCoordinator {
-    val currentScreen: ScreenType = ScreenType.Home
+    private val path = mutableStateListOf<ScreenType>()
+    val currentScreen: ScreenType get() = path.lastOrNull() ?: ScreenType.Home
+    var creatingFriend by mutableStateOf(false)
+        private set
+
+    fun toFriends() {
+        if (currentScreen == ScreenType.Home) path.add(ScreenType.Friends)
+    }
+
+    fun toFriend(id: UUID) {
+        if (currentScreen == ScreenType.Friends) path.add(ScreenType.FriendProfile(id))
+    }
+
+    fun toFriendNotes(id: UUID, unsent: Boolean) {
+        if (currentScreen == ScreenType.FriendProfile(id)) path.add(ScreenType.FriendNotes(id, unsent))
+    }
+
+    fun back() {
+        if (path.isNotEmpty()) path.removeAt(path.lastIndex)
+    }
+
+    fun toNewFriend() { creatingFriend = true }
+    fun dismissNewFriend() { creatingFriend = false }
+
     var fullScreenCover by mutableStateOf<ScreenType?>(null)
         private set
 

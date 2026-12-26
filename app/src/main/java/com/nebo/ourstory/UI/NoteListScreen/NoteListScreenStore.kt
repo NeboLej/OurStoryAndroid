@@ -30,6 +30,12 @@ class NoteListScreenStore(appStore: AppStoreProtocol, initialFilter: NoteFilter)
                 val note = friendsNote ?: return
                 appStore.send(AppAction.ToggleNoteFriend(note.id, action.friendID))
             }
+            NoteListScreenAction.AddNewFriend -> appStore.appCoordinator.toNewFriend()
+            is NoteListScreenAction.EditNote -> {
+                if (current != NoteSelection.Menu(action.id)) return
+                val note = state.notes.firstOrNull { it.id == action.id && it.owner == null } ?: return
+                appStore.appCoordinator.toNote(note)
+            }
             is NoteListScreenAction.DeleteNote -> {
                 if (current != NoteSelection.Menu(action.id)) return
                 val note = state.notes.firstOrNull { it.id == action.id } ?: return

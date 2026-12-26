@@ -173,10 +173,26 @@ abstract class StoryDao {
         ownedNoteIDs(id).forEach { deleteNote(it) }
     }
 
+    @Query("""
+        SELECT tag.noteID FROM noteFriend AS tag
+        WHERE tag.friendID = :id AND EXISTS (
+            SELECT 1 FROM noteFriend AS other
+            WHERE other.noteID = tag.noteID AND other.friendID != :id
+        )
+    """)
+    protected abstract suspend fun sharedTaggedNoteIDs(id: UUID): List<UUID>
+
     @Transaction
     open suspend fun deleteFriendWithNotes(id: UUID) {
-        deleteOwnedNotes(id)
-        deleteFriend(id)
+        val owned = ownedNoteIDs(id)
+        val shared = sharedTaggedNoteIDs(id).toHashSet()
+        val related = owned.toMutableSet()
+        tagsForFriend(id).mapTo(related) { it.noteID }
+        related.removeAll(shared)
+        related.forEach { deleteNote(it) }
+
+        // A retained story still needs its author. Both paths remove only this friend's tags.
+        if (owned.any { it in shared }) hideFriend(id, Instant.now()) else deleteFriend(id)
     }
 
     @Query("DELETE FROM noteFriend WHERE friendID = :id")
