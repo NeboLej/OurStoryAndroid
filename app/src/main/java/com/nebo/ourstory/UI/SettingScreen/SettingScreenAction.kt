@@ -1,6 +1,7 @@
 package com.nebo.ourstory.UI.SettingScreen
 
 sealed interface SettingScreenAction {
+    data object ToNotificationSettings : SettingScreenAction
     data object ToEditProfile : SettingScreenAction
     data class SetName(val name: String) : SettingScreenAction
     data class PickColor(val color: String) : SettingScreenAction

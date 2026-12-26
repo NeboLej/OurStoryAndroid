@@ -1,7 +1,11 @@
 package com.nebo.ourstory.Repositories
 
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.nebo.ourstory.Models.User
+import com.nebo.ourstory.Models.DailyReminder
+import java.time.LocalTime
+import java.time.LocalDate
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -86,6 +90,31 @@ class UserDefaultsManager(private val db: SharedPreferences) {
     var memoriesLastViewedDate: Instant?
         get() = db.getString("memoriesLastViewedDate", null)?.let(Instant::parse)
         set(value) { db.edit().putString("memoriesLastViewedDate", value?.toString()).apply() }
+
+    var reminder: DailyReminder
+        get() = DailyReminder(
+            isNotificationsEnabled, isDailyReminderEnabled, LocalTime.of(dailyReminderHour, dailyReminderMinute)
+        )
+        set(value) {
+            db.edit {
+                putBoolean("notificationsEnabled", value.notificationsEnabled)
+                putBoolean("dailyReminderEnabled", value.dailyEnabled)
+                putInt("dailyReminderHour", value.time.hour)
+                putInt("dailyReminderMinute", value.time.minute)
+            }
+        }
+
+    var notificationPermissionRequested: Boolean
+        get() = db.getBoolean("notificationPermissionRequested", false)
+        set(value) { db.edit { putBoolean("notificationPermissionRequested", value) } }
+
+    var scheduledReminder: Long
+        get() = db.getLong("scheduledReminder", 0L)
+        set(value) { db.edit { putLong("scheduledReminder", value) } }
+
+    var lastReminderDay: LocalDate?
+        get() = db.getString("lastReminderDay", null)?.let(LocalDate::parse)
+        set(value) { db.edit { putString("lastReminderDay", value?.toString()) } }
 
     var isNotificationsEnabled: Boolean
         get() = db.getBoolean("notificationsEnabled", false)

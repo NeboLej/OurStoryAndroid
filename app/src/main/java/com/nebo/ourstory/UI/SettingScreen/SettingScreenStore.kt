@@ -19,6 +19,7 @@ class SettingScreenStore(appStore: AppStoreProtocol) : BaseStore(appStore) {
     fun send(action: SettingScreenAction) {
         if (saving) return
         when (action) {
+            ToNotificationSettings -> appStore.appCoordinator.toNotificationSettings()
             ToEditProfile -> draft = appStore.user
             is SetName -> draft = draft?.copy(name = limitName(action.name))
             is PickColor -> draft = draft?.copy(color = action.color)

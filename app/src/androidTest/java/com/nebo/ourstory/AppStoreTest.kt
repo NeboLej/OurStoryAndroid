@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteConstraintException
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nebo.ourstory.App.AppAction
 import com.nebo.ourstory.App.AppStore
+import com.nebo.ourstory.Models.DailyReminder
 import com.nebo.ourstory.Models.Friend
 import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.Models.NoteFilter
@@ -18,6 +19,7 @@ import com.nebo.ourstory.Services.AppLanguage
 import com.nebo.ourstory.UI.ScreenType
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -304,6 +306,26 @@ class AppStoreTest {
                 assertFalse(it.moveToFirst())
             }
         }
+    }
+
+    @Test
+    fun reminderSettingsSurviveReopeningAndDisablingKeepsTime() {
+        assertEquals(DailyReminder(), defaults.reminder)
+        val active = DailyReminder(true, true, LocalTime.of(0, 15))
+        defaults.reminder = active
+        defaults.isNotificationPromptShown = true
+        defaults.notificationPermissionRequested = true
+        defaults.lastReminderDay = LocalDate.of(2028, 2, 29)
+        defaults.scheduledReminder = 123456L
+        val reopened = UserDefaultsManager(prefs)
+        assertEquals(active, reopened.reminder)
+        assertTrue(reopened.isNotificationPromptShown)
+        assertTrue(reopened.notificationPermissionRequested)
+        assertEquals(LocalDate.of(2028, 2, 29), reopened.lastReminderDay)
+        assertEquals(123456L, reopened.scheduledReminder)
+        reopened.reminder = active.copy(notificationsEnabled = false, dailyEnabled = false)
+        assertFalse(defaults.reminder.active)
+        assertEquals(active.time, defaults.reminder.time)
     }
 
     @Test

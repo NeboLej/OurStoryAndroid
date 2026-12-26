@@ -120,7 +120,14 @@ class NoteScreenStore(appStore: AppStoreProtocol, note: Note?) : BaseStore(appSt
             if (appStore.storageError != null) {
                 state = state.copy(saving = false, saveFailed = true)
             } else {
-                if (!state.isEditing) defaults.clearNoteDraft()
+                if (!state.isEditing) {
+                    defaults.clearNoteDraft()
+                    if (!defaults.isNotificationPromptShown) {
+                        defaults.isNotificationPromptShown = true
+                        appStore.appCoordinator.showNotificationPrompt = !defaults.reminder.notificationsEnabled &&
+                            !defaults.notificationPermissionRequested
+                    }
+                }
                 dismiss()
             }
         }

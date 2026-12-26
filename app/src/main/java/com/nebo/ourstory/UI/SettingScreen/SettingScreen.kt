@@ -89,7 +89,7 @@ fun SettingScreen(store: SettingScreenStore, themes: ThemeManager, locales: Loca
                     themeOpen = !themeOpen
                 }
                 Picker(themeOpen) { ThemePicker(themes) }
-                SettingRow(Glyph.Bell, strings.notifications)
+                SettingRow(Glyph.Bell, strings.notifications) { store.send(ToNotificationSettings) }
                 SettingRow(Glyph.Cloud, strings.cloudAndBackups)
                 SettingRow(Glyph.Help, strings.help)
                 Spacer(Modifier.weight(1f))
@@ -164,9 +164,10 @@ private fun ThemePicker(themes: ThemeManager) {
     }
 }
 
-private enum class Glyph(val path: String) {
+internal enum class Glyph(val path: String) {
     Globe("M12 2 A10 10 0 1 1 12 22 A10 10 0 1 1 12 2 M2 12 H22 M12 2 C6 7 6 17 12 22 C18 17 18 7 12 2"),
     Brush("M8 14 Q9 10 20 2 Q22 1 22 4 Q16 14 11 16 M8 14 C2 14 6 19 2 21 Q11 23 11 16 Z"),
+    Pencil("M3 17 L3 21 L7 21 L21 7 L17 3 Z M14 6 L18 10 M11 21 H22"),
     Bell("M5 10 A7 7 0 0 1 19 10 V13 L21 17 H3 L5 13 Z M10 20 Q12 23 14 20 M12 3 V1"),
     Cloud("M7 18 H6 A5 5 0 0 1 5 8 A7 7 0 0 1 18 9 A4.5 4.5 0 0 1 18 18 H17 M12 11 V22 M8 18 L12 22 L16 18"),
     Help("M12 2 A10 10 0 1 1 12 22 A10 10 0 1 1 12 2 M9 9 C9 5 16 5 15 10 Q15 11 12 13 V14 M12 17 V17.4"),
@@ -178,7 +179,7 @@ private enum class Glyph(val path: String) {
 }
 
 @Composable
-private fun Symbol(glyph: Glyph, tint: Color, modifier: Modifier = Modifier) {
+internal fun Symbol(glyph: Glyph, tint: Color, modifier: Modifier = Modifier) {
     val path = remember(glyph) { PathParser().parsePathString(glyph.path).toPath() }
     Canvas(modifier.size(18.dp)) {
         scale(size.width / 24f, pivot = Offset.Zero) {

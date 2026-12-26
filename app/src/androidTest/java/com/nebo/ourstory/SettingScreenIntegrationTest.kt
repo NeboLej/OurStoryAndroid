@@ -73,9 +73,20 @@ class SettingScreenIntegrationTest {
         assertEquals(ids, app.allNotes.map { it.id })
     }
 
+    @Test fun notificationsOpenWithDailyReminderOff() {
+        start()
+        compose.onNodeWithText(ru.notifications).performScrollTo().performClick()
+        compose.onNodeWithTag("notificationsEnabled").assertIsOff()
+        compose.onNodeWithTag("dailyReminderEnabled").assertIsNotEnabled().assertIsOff()
+        compose.onNodeWithTag("reminderTime").assertIsNotEnabled()
+        compose.onNodeWithText(ru.memoryReminderEnabled).assertDoesNotExist()
+        compose.onNodeWithContentDescription(ru.back).performClick()
+        compose.onNodeWithText(ru.edit).assertIsDisplayed()
+    }
+
     @Test fun preferencesChangeImmediatelyAndPersist() {
         start()
-        listOf(ru.notifications, ru.cloudAndBackups, ru.help).forEach {
+        listOf(ru.cloudAndBackups, ru.help).forEach {
             compose.onNodeWithText(it).performScrollTo().assertIsNotEnabled().assertHasNoClickAction()
         }
         compose.onNodeWithText(ru.languageLabel).performScrollTo().performClick()

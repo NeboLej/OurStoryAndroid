@@ -24,6 +24,9 @@ import com.nebo.ourstory.Models.Note
 import com.nebo.ourstory.Models.NoteFilter
 import com.nebo.ourstory.UI.CalendarScreen.CalendarScreen
 import com.nebo.ourstory.UI.SettingScreen.*
+import com.nebo.ourstory.UI.SettingScreen.NotificationScreen.*
+import com.nebo.ourstory.Services.NotificationService
+import androidx.compose.ui.platform.LocalContext
 import com.nebo.ourstory.UI.CalendarScreen.CalendarScreenStore
 import com.nebo.ourstory.UI.FriendListScreen.*
 import com.nebo.ourstory.UI.FriendScreen.*
@@ -49,6 +52,7 @@ sealed interface ScreenType {
     data object Onboarding : ScreenType
     data object LoadError : ScreenType
     class Editor(val note: Note?) : ScreenType
+    data object Notifications : ScreenType
     data object Setting : ScreenType
     data object Calendar : ScreenType
     data object Friends : ScreenType
@@ -66,6 +70,11 @@ fun ScreenBuilder(
 ) {
     var launchCompleted by rememberSaveable { mutableStateOf(false) }
     val coordinator = appStore.appCoordinator
+    val context = LocalContext.current.applicationContext
+    val notifications = viewModel {
+        NotificationScreenStore(appStore, NotificationService(context, appStore.userDefaultsManager))
+    }
+    NotificationHost(notifications, coordinator)
     val screen = when {
         !launchCompleted -> ScreenType.Launch
         appStore.isLoaded -> coordinator.fullScreenCover ?: coordinator.currentScreen
@@ -93,6 +102,7 @@ fun ScreenBuilder(
                 val owner = rememberViewModelStoreOwner()
                 NoteScreen(viewModel(viewModelStoreOwner = owner) { NoteScreenStore(appStore, destination.note) })
             }
+            ScreenType.Notifications -> NotificationScreen(notifications)
             ScreenType.Setting -> {
                 val owner = rememberViewModelStoreOwner()
                 SettingScreen(viewModel(viewModelStoreOwner = owner) { SettingScreenStore(appStore) }, themes, locales)

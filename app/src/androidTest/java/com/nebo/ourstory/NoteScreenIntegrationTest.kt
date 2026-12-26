@@ -81,6 +81,10 @@ class NoteScreenIntegrationTest {
         title.assertTextContains("Встреча")
         save.performClick()
         compose.waitUntil(5000) { app.appCoordinator.fullScreenCover == null }
+        compose.onNodeWithText(strings.notificationPromptTitle).assertIsDisplayed()
+        compose.onNodeWithText(strings.notNow).performClick()
+        assertTrue(defaults.isNotificationPromptShown)
+        assertFalse(defaults.reminder.active)
         val original = app.currentNotes.single()
         assertEquals(listOf(friend.id), original.friends.map { it.id })
         assertNull(defaults.loadNoteDraft())
@@ -93,6 +97,7 @@ class NoteScreenIntegrationTest {
         body.performTextReplacement("Обновлённая история")
         save.performClick()
         compose.waitUntil(5000) { app.appCoordinator.fullScreenCover == null }
+        compose.onNodeWithText(strings.notificationPromptTitle).assertDoesNotExist()
         val updated = runBlocking { factory.noteRepository.getAllNotes().single { it.id == original.id } }
         assertEquals("Обновлённая история", updated.text)
         assertNull(updated.title)
@@ -147,6 +152,7 @@ class NoteScreenIntegrationTest {
         compose.onNodeWithTag("saveNote").performClick()
         compose.waitUntil(5000) { app.storageError != null }
         assertTrue(app.appCoordinator.fullScreenCover is ScreenType.Editor)
+        assertFalse(defaults.isNotificationPromptShown)
         assertTrue(app.currentNotes.isEmpty())
         assertEquals("Текст", defaults.loadNoteDraft()?.text)
         db.openHelper.writableDatabase.execSQL("DROP TRIGGER reject_note")

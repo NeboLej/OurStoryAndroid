@@ -15,6 +15,12 @@ class AppCoordinator {
     var creatingFriend by mutableStateOf(false)
         private set
 
+    var showNotificationPrompt by mutableStateOf(false)
+
+    fun toNotificationSettings() {
+        if (currentScreen == ScreenType.Setting) path.add(ScreenType.Notifications)
+    }
+
     fun toSettings() {
         if (currentScreen == ScreenType.Home) path.add(ScreenType.Setting)
     }
